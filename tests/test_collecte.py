@@ -1,0 +1,161 @@
+from __future__ import annotations
+
+import json
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+import pytest
+
+import veille.__main__ as commande
+import veille.collecte as orchestration
+from veille.collecteurs.erreurs import ErreurCollecte
+from veille.http import RobotsInterdit
+from veille.modeles import Article, ResultatSource, Source
+from veille.rapport import ecrire_sortie, rapport_markdown
+
+
+MAINTENANT = datetime(2026, 12, 9, tzinfo=timezone.utc)
+
+
+def _source(identifiant: str, *, actif: bool = True) -> Source:
+    return Source(id=identifiant, nom=identifiant.upper(), famille="Test", priorite="P1", type="rss",
+                  url=f"https://{identifiant}.test/feed", officiel=True, certitude="haute", actif=actif)
+
+
+class ClientFactice:
+    dernier_statut = None
+    derniere_remarque = None
+
+
+def test_une_panne_ne_bloque_pas_les_autres(monkeypatch):
+    sources = [_source("ok"), _source("http"), _source("bug")]
+
+    def choisir(source):
+        def collecter(_source, _client, _maintenant):
+            if source.id == "http":
+                raise ErreurCollecte("serveur indisponible", http=500)
+            if source.id == "bug":
+                raise RuntimeError("boum")
+            return [Article(source_id=source.id, titre="Article", url="https://ok.test/article")]
+        return collecter
+
+    monkeypatch.setattr(orchestration, "collecteur_pour", choisir)
+    articles, resultats = orchestration.collecter_tout(sources, ClientFactice(), MAINTENANT)
+    assert [r.statut for r in resultats] == ["OK", "KO", "KO"]
+    assert articles[0].source_id == "ok"
+    assert resultats[1].http == 500
+    assert "RuntimeError" in (resultats[2].erreur or "")
+
+
+def test_robots_interdit_donne_ko(monkeypatch):
+    exception = RobotsInterdit("non")
+    monkeypatch.setattr(orchestration, "collecteur_pour", lambda _s: lambda *_a: (_ for _ in ()).throw(exception))
+    _, resultats = orchestration.collecter_tout([_source("x")], ClientFactice(), MAINTENANT)
+    assert resultats[0].statut == "KO" and resultats[0].erreur == "robots.txt interdit"
+
+
+def test_source_vide_donne_vide(monkeypatch):
+    monkeypatch.setattr(orchestration, "collecteur_pour", lambda _s: lambda *_a: [])
+    _, resultats = orchestration.collecter_tout([_source("x")], ClientFactice(), MAINTENANT)
+    assert resultats[0].statut == "VIDE"
+
+
+def test_code_http_de_la_derniere_reponse_est_reporte_et_reinitialise(monkeypatch):
+    client = ClientFactice()
+    appels = 0
+
+    def choisir(_source):
+        def collecter(source, client_recu, _maintenant):
+            nonlocal appels
+            assert client_recu.dernier_statut is None
+            appels += 1
+            client_recu.dernier_statut = 200 + appels
+            return [Article(source_id=source.id, titre="Article", url="https://ok.test/article")]
+        return collecter
+
+    monkeypatch.setattr(orchestration, "collecteur_pour", choisir)
+    _, resultats = orchestration.collecter_tout([_source("a"), _source("b")], client, MAINTENANT)
+    assert [resultat.http for resultat in resultats] == [201, 202]
+
+
+def test_remarque_est_reportee_et_affichee(monkeypatch):
+    client = ClientFactice()
+
+    def collecter(source, client_recu, _maintenant):
+        client_recu.derniere_remarque = "plafond de 5 pages atteint"
+        return [Article(source_id=source.id, titre="Article", url="https://ok.test/article")]
+
+    monkeypatch.setattr(orchestration, "collecteur_pour", lambda _source: collecter)
+    _, resultats = orchestration.collecter_tout([_source("mcp")], client, MAINTENANT)
+    assert resultats[0].remarque == "plafond de 5 pages atteint"
+    rapport = rapport_markdown(resultats, [_source("mcp")], date(2026, 12, 9))
+    assert "| Remarque |" in rapport and "plafond de 5 pages atteint" in rapport
+
+
+def test_sources_inactives_ignorees(monkeypatch):
+    monkeypatch.setattr(orchestration, "collecteur_pour", lambda _s: lambda *_a: pytest.fail("appel inattendu"))
+    assert orchestration.collecter_tout([_source("x", actif=False)], ClientFactice(), MAINTENANT) == ([], [])
+
+
+def test_seulement_une_source(monkeypatch):
+    monkeypatch.setattr(orchestration, "collecteur_pour", lambda _s: lambda s, *_a: [
+        Article(source_id=s.id, titre=s.id, url=f"https://{s.id}.test/article")])
+    articles, resultats = orchestration.collecter_tout([_source("a"), _source("b")], ClientFactice(), MAINTENANT, "b")
+    assert [a.source_id for a in articles] == ["b"] and [r.source_id for r in resultats] == ["b"]
+    with pytest.raises(ValueError, match="inconnue"):
+        orchestration.collecter_tout([_source("a")], ClientFactice(), MAINTENANT, "absente")
+
+
+def test_rapport_markdown():
+    sources = [_source("ok"), _source("ko"), _source("inactive", actif=False)]
+    resultats = [
+        ResultatSource(source_id="ok", statut="OK", nb_articles=2, duree_ms=12),
+        ResultatSource(source_id="ko", statut="KO", http=503, duree_ms=34, erreur="panne"),
+    ]
+    rapport = rapport_markdown(resultats, sources, date(2026, 12, 9))
+    assert "1 / 2 OK" in rapport
+    assert all(valeur in rapport for valeur in ("OK", "KO", "503", "2", "12", "34"))
+    assert "Sources inactives" in rapport and "INACTIVE" in rapport
+
+
+def test_ecrire_sortie(tmp_path: Path):
+    article = Article(source_id="x", titre="Titre", url="https://x.test/a", date=MAINTENANT)
+    sous_dossier = ecrire_sortie(tmp_path, MAINTENANT.date(), [article], [], "# Rapport\n")
+    donnees = json.loads((sous_dossier / "articles.json").read_text())
+    assert isinstance(donnees, list) and donnees[0]["date"] == "2026-12-09T00:00:00Z"
+    assert (sous_dossier / "rapport.md").read_text() == "# Rapport\n"
+
+
+@pytest.mark.parametrize("statuts,attendu", [(["KO", "KO"], 1), (["OK", "KO"], 0), (["VIDE", "KO"], 0)])
+def test_cli_code_de_sortie(monkeypatch, tmp_path: Path, statuts: list[str], attendu: int):
+    sources = [_source(str(i)) for i in range(len(statuts))]
+    resultats = [ResultatSource(source_id=s.id, statut=statut) for s, statut in zip(sources, statuts)]
+    monkeypatch.setattr(commande, "charger_sources", lambda _p: sources)
+    monkeypatch.setattr(commande, "collecter_tout", lambda *_a, **_k: ([], resultats))
+    assert commande.main(["collecter", "--sortie", str(tmp_path)]) == attendu
+
+
+def test_cli_garde_la_fenetre_utc_mais_date_la_sortie_en_heure_locale(monkeypatch, tmp_path: Path):
+    class DateHeureFactice(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            if tz is not None:
+                return cls(2026, 12, 9, 23, 30, tzinfo=timezone.utc)
+            return cls(2026, 12, 10, 0, 30, tzinfo=timezone(timedelta(hours=1)))
+
+    source = _source("x")
+    maintenant_recu = None
+
+    def collecter(_sources, _client, maintenant, seulement=None):
+        nonlocal maintenant_recu
+        maintenant_recu = maintenant
+        return [], [ResultatSource(source_id="x", statut="VIDE")]
+
+    monkeypatch.setattr(commande, "datetime", DateHeureFactice)
+    monkeypatch.setattr(commande, "charger_sources", lambda _p: [source])
+    monkeypatch.setattr(commande, "collecter_tout", collecter)
+    assert commande.main(["collecter", "--sortie", str(tmp_path)]) == 0
+    assert maintenant_recu == datetime(2026, 12, 9, 23, 30, tzinfo=timezone.utc)
+    assert (tmp_path / "2026-12-10" / "rapport.md").read_text().startswith(
+        "# Rapport de collecte — 2026-12-10"
+    )

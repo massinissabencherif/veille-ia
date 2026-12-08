@@ -55,7 +55,7 @@ def test_article_date_sans_fuseau_refusee():
 
 def test_resultat_source():
     resultat = ResultatSource(source_id="x", statut="KO", http=403, nb_articles=0, duree_ms=12, erreur="Access Denied")
-    assert resultat.statut == "KO"
+    assert resultat.statut == "KO" and resultat.remarque is None
     with pytest.raises(ValidationError):
         ResultatSource(source_id="x", statut="PEUT-ETRE", nb_articles=0, duree_ms=1)
 
@@ -165,3 +165,13 @@ def test_post_json():
     serveur = Serveur({"https://a.b/api": httpx.Response(200, json={"ok": True})})
     reponse = _client(serveur).post("https://a.b/api", json={"q": 1})
     assert reponse.json() == {"ok": True}
+
+
+def test_client_memorise_le_statut_de_la_derniere_reponse():
+    serveur = Serveur({"https://a.b/un": httpx.Response(202), "https://a.b/deux": httpx.Response(204)})
+    client = _client(serveur)
+    assert client.dernier_statut is None
+    client.get("https://a.b/un")
+    assert client.dernier_statut == 202
+    client.get("https://a.b/deux")
+    assert client.dernier_statut == 204

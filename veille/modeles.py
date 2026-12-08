@@ -68,6 +68,7 @@ class ResultatSource(BaseModel):
     nb_articles: int = 0
     duree_ms: int = 0
     erreur: str | None = None
+    remarque: str | None = None
 
 
 __all__ = ["Article", "ResultatSource", "Source", "datetime"]
