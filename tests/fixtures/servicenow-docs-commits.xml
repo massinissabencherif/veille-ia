@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="en-US">
+  <id>tag:github.com,2008:/ServiceNow/ServiceNowDocs/commits/brazil</id>
+  <link type="text/html" rel="alternate" href="https://github.com/ServiceNow/ServiceNowDocs/commits/brazil"/>
+  <link type="application/atom+xml" rel="self" href="https://github.com/ServiceNow/ServiceNowDocs/commits/brazil.atom"/>
+  <title>Recent Commits to ServiceNowDocs:brazil</title>
+  <updated>2026-11-19T21:15:38Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/08d5adb69e2906e0d6c498db7e06a864fd422ffb</id>
+    <link type="text/html" rel="alternate" href="https://github.com/ServiceNow/ServiceNowDocs/commit/08d5adb69e2906e0d6c498db7e06a864fd422ffb"/>
+    <title>
+        ServiceNowDocs update: brazil build 27 (#123)
+    </title>
+    <updated>2026-11-19T21:15:38Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/89863062?s=30&amp;v=4"/>
+    <author>
+      <name>ekimbernow</name>
+      <uri>https://github.com/ekimbernow</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;ServiceNowDocs update: brazil build 27 (#123)
+
+* Store release&lt;/pre&gt;
+    </content>
+  </entry><entry>
+    <id>tag:github.com,2008:Grit::Commit/47ad405f75bb64224aa78a21e0c144763863e17f</id>
+    <link type="text/html" rel="alternate" href="https://github.com/ServiceNow/ServiceNowDocs/commit/47ad405f75bb64224aa78a21e0c144763863e17f"/>
+    <title>
+        Brazil GA release
+    </title>
+    <updated>2026-11-06T20:11:50Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/89863062?s=30&amp;v=4"/>
+    <author>
+      <name>ekimbernow</name>
+      <uri>https://github.com/ekimbernow</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Brazil GA release&lt;/pre&gt;
+    </content>
+  </entry><entry>
+    <id>tag:github.com,2008:Grit::Commit/31390e57c94e183d8e5293bc7e197913b9072bd6</id>
+    <link type="text/html" rel="alternate" href="https://github.com/ServiceNow/ServiceNowDocs/commit/31390e57c94e183d8e5293bc7e197913b9072bd6"/>
+    <title>
+        Added missing Raptor DB topics to match updated docs site
+    </title>
+    <updated>2026-10-21T22:32:04Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/89863062?s=30&amp;v=4"/>
+    <author>
+      <name>ekimbernow</name>
+      <uri>https://github.com/ekimbernow</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Added missing Raptor DB topics to match updated docs site
+
+Co-authored-by: Jenkins &amp;lt;jenkins@servicenow.com&amp;gt;&lt;/pre&gt;
+    </content>
+  </entry><entry>
+    <id>tag:github.com,2008:Grit::Commit/461e11dea6d80a800153ea290ae6f8e5cbcc9279</id>
+    <link type="text/html" rel="alternate" href="https://github.com/ServiceNow/ServiceNowDocs/commit/461e11dea6d80a800153ea290ae6f8e5cbcc9279"/>
+    <title>
+        Remove ICW bundle from Brazil (#107)
+    </title>
+    <updated>2026-10-16T14:51:24Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/89863062?s=30&amp;v=4"/>
+    <author>
+      <name>ekimbernow</name>
+      <uri>https://github.com/ekimbernow</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Remove ICW bundle from Brazil (#107)&lt;/pre&gt;
+    </content>
+  </entry><entry>
+    <id>tag:github.com,2008:Grit::Commit/5a75c021b01368d651f32771b877a7f16febc348</id>
+    <link type="text/html" rel="alternate" href="https://github.com/ServiceNow/ServiceNowDocs/commit/5a75c021b01368d651f32771b877a7f16febc348"/>
+    <title>
+        Job 113: ServiceNowDocs build for family brazil (bcodefreeze) (#104)
+    </title>
+    <updated>2026-10-16T14:29:49Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/89863062?s=30&amp;v=4"/>
+    <author>
+      <name>ekimbernow</name>
+      <uri>https://github.com/ekimbernow</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Job 113: ServiceNowDocs build for family brazil (bcodefreeze) (#104)
+
+Co-authored-by: Jenkins &amp;lt;jenkins@servicenow.com&amp;gt;&lt;/pre&gt;
+    </content>
+  </entry><entry>
+    <id>tag:github.com,2008:Grit::Commit/fb377f00a92bd5b612f21f36dc862ef53dbfae63</id>
+    <link type="text/html" rel="alternate" href="https://github.com/ServiceNow/ServiceNowDocs/commit/fb377f00a92bd5b612f21f36dc862ef53dbfae63"/>
+    <title>
+        Correct Brazil llms.txt and template (#106)
+    </title>
+    <updated>2026-10-16T14:28:22Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/89863062?s=30&amp;v=4"/>
+    <author>
+      <name>ekimbernow</name>
+      <uri>https://github.com/ekimbernow</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Correct Brazil llms.txt and template (#106)&lt;/pre&gt;
+    </content>
+  </entry><entry>
+    <id>tag:github.com,2008:Grit::Commit/753a7f0e8facb05a602b55fcb32ccba9a868c895</id>
+    <link type="text/html" rel="alternate" href="https://github.com/ServiceNow/ServiceNowDocs/commit/753a7f0e8facb05a602b55fcb32ccba9a868c895"/>
+    <title>
+        October monthly refresh (#95)
+    </title>
+    <updated>2026-10-08T20:54:50Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/89863062?s=30&amp;v=4"/>
+    <author>
+      <name>ekimbernow</name>
+      <uri>https://github.com/ekimbernow</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;October monthly refresh (#95)&lt;/pre&gt;
+    </content>
+  </entry><entry>
+    <id>tag:github.com,2008:Grit::Commit/754d2a8d66adca6e93d01e9c7b8f12d56f833283</id>
+    <link type="text/html" rel="alternate" href="https://github.com/ServiceNow/ServiceNowDocs/commit/754d2a8d66adca6e93d01e9c7b8f12d56f833283"/>
+    <title>
+        Minor updates to Release Notes
+    </title>
+    <updated>2026-09-28T20:59:37Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/89863062?s=30&amp;v=4"/>
+    <author>
+      <name>ekimbernow</name>
+      <uri>https://github.com/ekimbernow</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Minor updates to Release Notes&lt;/pre&gt;
+    </content>
+  </entry>
+</feed>

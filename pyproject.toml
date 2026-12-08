@@ -1,0 +1,23 @@
+[project]
+name = "veille-ia"
+version = "0.1.0"
+description = "Veille IA automatisée : collecte nocturne des sources, tri, digest du jour"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.27",
+    "feedparser>=6.0",
+    "selectolax>=0.3",
+    "pydantic>=2.7",
+    "pyyaml>=6.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

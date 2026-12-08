@@ -1,0 +1,277 @@
+# Sources P1 de la veille IA.
+# Points d'entrée : recherche d'Antigravity (2026-12-08), contrôle HTTP réel de Claude, remplacements ServiceNow
+# validés par Massi (2026-12-09). Format : voir veille/modeles.py (Source).
+
+- id: claude-code-changelog
+  nom: Changelog Claude Code
+  famille: Éditeur
+  priorite: P1
+  type: rss
+  url: https://github.com/anthropics/claude-code/releases.atom
+  officiel: true
+  certitude: haute
+  parametres: {}
+  notes: Pas de flux RSS natif sur code.claude.com/docs/en/changelog. Le flux Atom des releases GitHub est officiel,
+    mais les corps de release y sont parfois vides ou brefs ; pour le détail complet des changements, voir https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md.
+  sources_verif:
+  - https://github.com/anthropics/claude-code
+- id: anthropic-news
+  nom: Anthropic News
+  famille: Éditeur
+  priorite: P1
+  type: rss
+  url: https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml
+  officiel: false
+  certitude: moyenne
+  parametres: {}
+  notes: Pas de RSS officiel sur anthropic.com/news. Flux communautaire généré par GitHub Actions (dépôt Olshansk/rss-feeds),
+    servi sans Cloudflare via raw.githubusercontent.com. Vérifier sa fraîcheur en réel ; repli possible en scraping
+    sur https://www.anthropic.com/news (liens /news/<slug>).
+  sources_verif:
+  - https://github.com/Olshansk/rss-feeds
+- id: anthropic-engineering
+  nom: Anthropic Engineering
+  famille: Éditeur
+  priorite: P1
+  type: rss
+  url: https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_engineering.xml
+  officiel: false
+  certitude: moyenne
+  parametres: {}
+  notes: 'Pas de RSS officiel sur anthropic.com/engineering. Flux communautaire (Olshansk/rss-feeds). Alternatives
+    non officielles : https://znck.github.io/feeds/anthropic-engineering.xml ou https://github.com/conoro/anthropic-engineering-rss-feed.
+    Repli en scraping sur https://www.anthropic.com/engineering (liens /engineering/<slug>).'
+  sources_verif:
+  - https://github.com/Olshansk/rss-feeds
+  - https://github.com/conoro/anthropic-engineering-rss-feed
+- id: claude-blog
+  nom: Blog Claude
+  famille: Éditeur
+  priorite: P1
+  type: rss
+  url: https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_claude.xml
+  officiel: false
+  certitude: moyenne
+  parametres: {}
+  notes: 'Pas de RSS officiel sur claude.com/blog. Flux communautaire (Olshansk/rss-feeds). Alternative non officielle
+    : https://tim-hilde.github.io/anthropic-rss/rss.xml. Vérifier que le flux couvre bien claude.com/blog ; repli
+    en scraping sur https://claude.com/blog.'
+  sources_verif:
+  - https://github.com/Olshansk/rss-feeds
+- id: openai-news
+  nom: OpenAI News
+  famille: Éditeur
+  priorite: P1
+  type: rss
+  url: https://openai.com/news/rss.xml
+  officiel: true
+  certitude: haute
+  user_agent_navigateur: true
+  parametres: {}
+  notes: 'Flux RSS 2.0 officiel confirmé par l''équipe. Protégé par Cloudflare : télécharger via httpx avec un User-Agent
+    de navigateur et en-têtes Accept standards avant de passer le texte à feedparser (risque de HTTP 403 avec un
+    User-Agent bot par défaut).'
+  sources_verif:
+  - https://openai.com/news/rss.xml
+  - .equipe/notes-equipe.md
+- id: servicenow-docs-commits
+  nom: Documentation ServiceNow (dépôt officiel, commits)
+  famille: ServiceNow
+  priorite: P1
+  type: rss
+  url: https://github.com/ServiceNow/ServiceNowDocs/commits.atom
+  officiel: true
+  certitude: moyenne
+  parametres: {}
+  notes: 'Remplace la page des notes de version Now Assist (coquille JS, API interne non documentée : on ne l''interroge
+    pas). Filtrer à l''étape 3 les commits liés à Now Assist / IA.'
+  sources_verif:
+  - https://github.com/ServiceNow/ServiceNowDocs
+- id: servicenow-ia-actualites
+  nom: Actualité IA de ServiceNow (Google News)
+  famille: ServiceNow
+  priorite: P1
+  type: rss
+  url: https://news.google.com/rss/search?q=%22Now+Assist%22+OR+%22ServiceNow+AI+Agents%22+OR+%22ServiceNow+Otto%22&hl=en-US&gl=US&ceid=US:en
+  officiel: false
+  actif: false
+  certitude: moyenne
+  parametres: {}
+  notes: 'DÉSACTIVÉE le 2026-12-09 : robots.txt de news.google.com interdit /rss/search. Remplacement à trouver
+    (blog Otto refusé par Akamai, Google News interdit par robots.txt).'
+  sources_verif:
+  - https://news.google.com/rss
+- id: mcp-registry
+  nom: Registre MCP officiel
+  famille: Registre
+  priorite: P1
+  type: json_api
+  adaptateur: mcp_registry
+  url: https://registry.modelcontextprotocol.io/v0/servers
+  officiel: true
+  certitude: haute
+  parametres:
+    limit: 100
+    cursor_param: cursor
+    cursor_response_path: metadata.nextCursor
+    items_path: servers
+    filtre_nouveautes: updated_since=<ISO-8601-UTC-veille>
+    max_pages: 5
+    fenetre_heures: 48
+  notes: Volume massif (~30 000 serveurs, +6 000/mois). Paginer avec limit=100 et cursor=metadata.nextCursor jusqu'à
+    absence de nextCursor ou atteinte de max_pages. Passer updated_since (ISO 8601 UTC, ex. veille T00:00:00Z) pour
+    ne récupérer que les nouveautés/mises à jour ; si updated_since n'est pas pris en charge sur /v0/servers, tester
+    /v0.1/servers et filtrer localement par date + dédoublonnage SQLite.
+  sources_verif:
+  - https://registry.modelcontextprotocol.io/v0/servers
+  - https://github.com/modelcontextprotocol/registry
+- id: skills-sh
+  nom: skills.sh
+  famille: Skills / plugins
+  priorite: P1
+  type: scrape
+  adaptateur: skills_sh
+  url: https://skills.sh
+  officiel: true
+  certitude: basse
+  parametres:
+    motif_url_items: /<owner>/<repo>/<skill>
+    indices_html: 'Application Next.js (Vercel) : liens d''items dans le DOM SSR ou données embarquées dans les
+      scripts RSC (self.__next_f.push)'
+    alternative_api_interne: https://skills.sh/api/search?q=
+  notes: 'L''API officielle (https://skills.sh/api/v1/skills) exige un jeton OIDC Vercel (Authorization: Bearer),
+    inutilisable sans compte Vercel. À tester en réel : HTML SSR de https://skills.sh (ou /trending) et accessibilité
+    anonyme de /api/search?q=.'
+  sources_verif:
+  - https://skills.sh
+  - https://github.com/vercel-labs/skills
+- id: claude-code-marketplaces
+  nom: Claude Code Marketplaces
+  famille: Skills / plugins
+  priorite: P1
+  type: scrape
+  adaptateur: llms_txt
+  url: https://claudemarketplaces.com/llms-full.txt
+  officiel: true
+  certitude: haute
+  parametres:
+    format_attendu: texte/Markdown structuré (standard llms.txt)
+    alternatives:
+    - https://claudemarketplaces.com/llms.txt
+    - https://claudemarketplaces.com/plugins
+    - https://claudemarketplaces.com/skills
+  notes: llms-full.txt vérifié le 2026-12-08 (texte Markdown, ~290 Ko, « Last updated » du jour). Le site expose
+    un lien llms.txt en pied de page, mais l'existence exacte de /llms-full.txt n'a pas pu être confirmée par la
+    recherche web. Vérifier le code HTTP (200 vs 404) sur /llms-full.txt puis /llms.txt ; à défaut, scraper /plugins
+    et /skills.
+  sources_verif:
+  - https://claudemarketplaces.com
+- id: github-trending
+  nom: GitHub Trending
+  famille: Code
+  priorite: P1
+  type: scrape
+  adaptateur: github_trending
+  url: https://github.com/trending?since=daily
+  officiel: true
+  certitude: haute
+  parametres:
+    selecteur_item: article.Box-row
+    selecteur_lien: h2 a[href]
+    selecteur_description: p
+    selecteur_langage: span[itemprop='programmingLanguage']
+    selecteur_stars_jour: span.float-sm-right
+    mots_cles_filtre_ia:
+    - ai
+    - llm
+    - mcp
+    - agent
+    - agentic
+    - claude
+    - openai
+    - gpt
+    - gemini
+    - rag
+    - skill
+    - harness
+    - codex
+    - ollama
+    - vllm
+    - transformer
+    alternative_json_api: https://api.github.com/search/repositories?q=topic:ai+created:>YYYY-MM-DD&sort=stars&order=desc
+  notes: 'HTML rendu côté serveur (~25 dépôts/jour, faible volume). Filtrer localement sur nom + description avec
+    mots_cles_filtre_ia (ou laisser le tri IA de l''étape 3 décider). Les classes CSS GitHub évoluent parfois :
+    privilégier article.Box-row et h2 a. L''alternative GitHub Search API (json_api) est limitée à 10 req/min sans
+    GITHUB_TOKEN (30 req/min avec token).'
+  sources_verif:
+  - https://github.com/trending
+- id: hacker-news
+  nom: Hacker News
+  famille: Communauté
+  priorite: P1
+  type: json_api
+  adaptateur: hn_algolia
+  url: https://hn.algolia.com/api/v1/search_by_date
+  officiel: true
+  certitude: haute
+  parametres:
+    tags: story
+    score_min: 20
+    fenetre_heures: 48
+    numericFilters_template: points>=50,created_at_i>{timestamp_unix_now_minus_24h}
+    hitsPerPage: 50
+    mots_cles_requetes_separees:
+    - MCP
+    - Claude
+    - Anthropic
+    - LLM
+    - AI agent
+    - agentic
+    - OpenAI
+    - coding agent
+    - skills.sh
+  notes: 'API Algolia officielle, sans clé requise. Piège : le paramètre query applique un AND implicite entre les
+    mots. Exécuter 1 requête par mot-clé de mots_cles_requetes_separees, puis dédoublonner localement par objectID
+    / URL normalisée. Si le volume est trop faible sur 24 h, passer points>=30 ou fenetre_heures=48.'
+  sources_verif:
+  - https://hn.algolia.com/api
+- id: ainews-smol
+  nom: AINews (smol.ai)
+  famille: Curateur
+  priorite: P1
+  type: rss
+  url: https://news.smol.ai/rss.xml
+  officiel: true
+  certitude: haute
+  parametres: {}
+  notes: 'Flux RSS officiel. 1 digest par jour ouvré mais chaque entrée contient un très long résumé HTML/Markdown
+    (plusieurs dizaines de Ko) : tronquer ou extraire les titres de sections avant envoi au LLM de l''étape 3.'
+  sources_verif:
+  - https://news.smol.ai/rss.xml
+- id: latent-space
+  nom: Latent Space
+  famille: Curateur
+  priorite: P1
+  type: rss
+  url: https://www.latent.space/feed
+  officiel: true
+  certitude: haute
+  parametres: {}
+  notes: Flux RSS officiel Substack (articles + épisodes). Si besoin de séparer l'audio, les flux podcast sont sur
+    https://podcast.latent.space/firehose.xml.
+  sources_verif:
+  - https://www.latent.space/feed
+- id: simon-willison
+  nom: Simon Willison
+  famille: Curateur
+  priorite: P1
+  type: rss
+  url: https://simonwillison.net/atom/everything/
+  officiel: true
+  certitude: haute
+  parametres: {}
+  notes: 'Flux Atom officiel confirmé par l''équipe. Inclut articles complets, blogmarks, citations et notes (~5
+    à 15 entrées/jour) : bon signal IA, tri fin à faire à l''étape 3.'
+  sources_verif:
+  - https://simonwillison.net/atom/everything/
+  - .equipe/notes-equipe.md

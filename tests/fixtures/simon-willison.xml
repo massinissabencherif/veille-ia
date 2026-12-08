@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xml:lang="en-us" xmlns="http://www.w3.org/2005/Atom"><title>Simon Willison's Weblog</title><link href="http://simonwillison.net/" rel="alternate"/><link href="http://simonwillison.net/atom/everything/" rel="self"/><id>http://simonwillison.net/</id><updated>2026-12-08T22:38:00+00:00</updated><author><name>Simon Willison</name></author><entry><title>Earshot: speech to text that stays on your device</title><link href="https://simonwillison.net/2026/Dec/8/earshot/" rel="alternate"/><published>2026-12-08T22:38:00+00:00</published><updated>2026-12-08T22:38:00+00:00</updated><id>https://simonwillison.net/2026/Dec/8/earshot/</id><summary type="html">
+    
+&lt;p&gt;&lt;strong&gt;&lt;a href="https://robert.wittams.com/posts/earshot/"&gt;Earshot: speech to text that stays on your device&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+I &lt;a href="https://simonwillison.net/2026/Dec/7/transcribe-2/"&gt;wrote about Cohere Transcript 2 Nano&lt;/a&gt; yesterday, and how I was able to get it working for real time transcription on my Mac. That model is still 933MB though, so too big to comfortably run in WebAssembly in a browser...&lt;/p&gt;
+&lt;p&gt;... or so I thought. Robert Wittams used Opus 5.5 to help &lt;a href="https://huggingface.co/rjwittams/cohere-transcribe-2-nano-onnx-q4"&gt;port the model to ONNX&lt;/a&gt; and quantiz it to 4 bits, reducing it in size to ~290 MB. They he got it working in a browser - here's &lt;a href="https://huggingface.co/spaces/rjwittams/earshot"&gt;the Hugging Face Spaces demo&lt;/a&gt;, which loaded and successfully ran real time transcription through the model in Mobile Safari on my iPhone!
+
+    &lt;p&gt;&lt;small&gt;&lt;/small&gt;Via &lt;a href="https://twitter.com/rjwittams/status/2130394749550924055"&gt;@rjwittams&lt;/a&gt;&lt;/small&gt;&lt;/p&gt;
+
+
+    &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/ai"&gt;ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/webassembly"&gt;webassembly&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/generative-ai"&gt;generative-ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/llms"&gt;llms&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/claude"&gt;claude&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/cohere"&gt;cohere&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/coding-agents"&gt;coding-agents&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/speech-to-text"&gt;speech-to-text&lt;/a&gt;&lt;/p&gt;
+
+
+
+</summary><category term="ai"/><category term="webassembly"/><category term="generative-ai"/><category term="llms"/><category term="claude"/><category term="cohere"/><category term="coding-agents"/><category term="speech-to-text"/></entry><entry><title>Quoting Anthropic</title><link href="https://simonwillison.net/2026/Dec/8/anthropic/" rel="alternate"/><published>2026-12-08T19:17:25+00:00</published><updated>2026-12-08T19:17:25+00:00</updated><id>https://simonwillison.net/2026/Dec/8/anthropic/</id><summary type="html">
+    &lt;blockquote cite="https://claude.com/changelog/cyber-safeguards-cryptanalysis"&gt;&lt;p&gt;Starting today, our &lt;a href="https://www.anthropic.com/legal/aup"&gt;Usage Policy&lt;/a&gt; will prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security relies on.&lt;/p&gt;&lt;/blockquote&gt;
+&lt;p class="cite"&gt;&amp;mdash; &lt;a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis"&gt;Anthropic&lt;/a&gt;, Updates to our Usage Policy and cyber safeguards for cryptanalysis&lt;/p&gt;
+
+    &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/anthropic"&gt;anthropic&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/claude"&gt;claude&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/ai"&gt;ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/llms"&gt;llms&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/ai-ethics"&gt;ai-ethics&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/generative-ai"&gt;generative-ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/ai-security-research"&gt;ai-security-research&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/cryptography"&gt;cryptography&lt;/a&gt;&lt;/p&gt;
+
+
+
+</summary><category term="anthropic"/><category term="claude"/><category term="ai"/><category term="llms"/><category term="ai-ethics"/><category term="generative-ai"/><category term="ai-security-research"/><category term="cryptography"/></entry><entry><title>The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7)</title><link href="https://simonwillison.net/2026/Dec/7/llm/" rel="alternate"/><published>2026-12-07T23:57:32+00:00</published><updated>2026-12-07T23:57:32+00:00</updated><id>https://simonwillison.net/2026/Dec/7/llm/</id><summary type="html">
+    
+&lt;p&gt;&lt;strong&gt;&lt;a href="https://www.youtube.com/watch?v=Sseapp4W3yk"&gt;The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7)&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+I've expanded the scope of my &lt;a href="https://datasette.io/advent"&gt;advent calendar series&lt;/a&gt; to include other projects in the wider Datasette ecosystem, so today's video is about &lt;a href="https://llm.datasette.io/"&gt;LLM&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;I demonstrate the two biggest features to land in LLM this year, both &lt;a href="https://llm.datasette.io/en/stable/changelog.html#openai-responses-api-and-reasoning"&gt;from LLM 0.32 in August&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;The first is reasoning support: LLM can now display reasoning tokens from models as grey text on standard error, and those get logged and made available via the Python API as well.&lt;/p&gt;
+&lt;p&gt;The second is the &lt;a href="https://llm.datasette.io/en/stable/other-models.html#run-against-an-endpoint-without-configuring-it"&gt;llm openai endpoint&lt;/a&gt; command, which can be. used to run prompts against any OpenAI-compatible API endpoint in a single command. Thanks to &lt;code&gt;uvx&lt;/code&gt; you don't even need to install LLM first. Here's the command I use in the video to have Qwen 4 35B-A3B running locally via &lt;code&gt;llama-server&lt;/code&gt; describe &lt;a href="https://static.simonwillison.net/static/2026/pelicans.jpg"&gt;a photograph&lt;/a&gt; I took of some pelicans:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;uvx llm openai endpoint http://localhost:8080/v1 \
+  --model Qwen4-35B-A3B \
+  'describe this photo' -a pelicans.jpg --responses
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The video also includes a demo of a feature I &lt;a href="https://simonwillison.net/2026/Dec/7/datasette-llm-2/"&gt;added to datasette-llm&lt;/a&gt; today: an interface for managing with models are available within LLM for which purposes.&lt;/p&gt;
+&lt;p&gt;&lt;lite-youtube videoid="Sseapp4W3yk" js-api="js-api"
+  title="The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Advent Day 7)"
+  playlabel="Play: The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Advent Day 7)"
+&gt; &lt;/lite-youtube&gt;
+
+
+    &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/youtube"&gt;youtube&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/ai"&gt;ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/datasette"&gt;datasette&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/openai"&gt;openai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/generative-ai"&gt;generative-ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/llms"&gt;llms&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/llm"&gt;llm&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/datasette-agent"&gt;datasette-agent&lt;/a&gt;&lt;/p&gt;
+
+
+
+</summary><category term="youtube"/><category term="ai"/><category term="datasette"/><category term="openai"/><category term="generative-ai"/><category term="llms"/><category term="llm"/><category term="datasette-agent"/></entry><entry><title>A web app for running live transcription through Cohere Transcribe 2</title><link href="https://simonwillison.net/2026/Dec/7/transcribe-2/" rel="alternate"/><published>2026-12-07T21:46:56+00:00</published><updated>2026-12-07T21:46:56+00:00</updated><id>https://simonwillison.net/2026/Dec/7/transcribe-2/</id><summary type="html">
+    &lt;p&gt;Cohere &lt;a href="https://cohere.com/blog/transcribe-2"&gt;released their new Transcribe 2 family&lt;/a&gt; of speech-to-text models this morning - two models, one full-sized and one "nano" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription.&lt;/p&gt;
+&lt;p&gt;The new models score well on &lt;a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard"&gt;the Hugging Face OpenASR leaderboard&lt;/a&gt;. The &lt;a href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0/tree/main"&gt;full model&lt;/a&gt; is 4.32GB while &lt;a href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano/tree/main"&gt;the Nano model&lt;/a&gt; is just 933MB. Cohere are running &lt;a href="https://huggingface.co/spaces/CohereLabs/cohere-transcribe-2.0"&gt;a live demo here&lt;/a&gt;.&lt;/p&gt;
+
+&lt;p&gt;I read about the new models on my phone this morning, and since I have &lt;a href="https://code.claude.com/docs/en/remote-control"&gt;Claude Code Remote Control&lt;/a&gt; configured I kicked off a remote session on my MacBook Pro to have Claude install the model and figure out how to run it.&lt;/p&gt;
+
+&lt;p&gt;After some iteration - almost all of it through my phone, previewing the app via  &lt;a href="https://tailscale.com"&gt;Tailscale&lt;/a&gt; - I had something that worked really well.&lt;/p&gt;
+
+&lt;p&gt;The code is at &lt;a href="https://github.com/simonw/cohere-transcribe-ui"&gt;simonw/cohere-transcribe-ui&lt;/a&gt;. The app lets you upload audio, or record from a microphone to transcribe audio against either of the two models (or both of them at once).&lt;/p&gt;
+
+&lt;p&gt;&lt;img src="https://static.simonwillison.net/static/2026/cohere-transcribe-basic.webp" alt="Screenshot of a web app interface for audio transcription. Heading: &amp;quot;Cohere Transcribe 2&amp;quot;. Subheading: &amp;quot;Cohere Transcribe 2 · running locally on mps&amp;quot;. A dashed-border drop zone reads &amp;quot;Drop an audio or video file here&amp;quot; with three buttons: &amp;quot;Choose file&amp;quot;, &amp;quot;Record from microphone&amp;quot;, &amp;quot;Live transcription&amp;quot;. Below are controls: &amp;quot;Model&amp;quot; dropdown set to &amp;quot;Nano (450M)&amp;quot;, &amp;quot;Language&amp;quot; dropdown set to &amp;quot;Auto-detect&amp;quot;, &amp;quot;Mode&amp;quot; dropdown set to &amp;quot;Verbatim (keep fillers)&amp;quot;, a checked checkbox labeled &amp;quot;Word timestamps&amp;quot;, a blue &amp;quot;Transcribe&amp;quot; button, and a greyed-out &amp;quot;Compare models&amp;quot; button." /&gt;&lt;/p&gt;
+
+&lt;p&gt;The best feature is the &lt;strong&gt;live transcription&lt;/strong&gt; mode, which displays results directly as you talk.&lt;/p&gt;
+
+&lt;p&gt;Live transcription isn't supported directly by the models, but Claude Opus 5.5 figured out we could detect small pauses in the audio and process everything from the starting point to that pause, then continually re-process the clip as it grows longer up to a cap of 20 seconds.&lt;/p&gt;
+&lt;p&gt;Here's &lt;a href="https://www.youtube.com/watch?v=Zru_YHvgCFM"&gt;a video demo&lt;/a&gt; showing that in action. The UI occasionally has to replace a word - "ocean" becoming "oceonography" for example - when the extended audio clip reveals that the original guess was incorrect.&lt;/p&gt;
+&lt;p&gt;&lt;lite-youtube videoid="Zru_YHvgCFM" js-api="js-api"
+  title="A web UI for the Cohere Transcribe 2 speech to text models"
+  playlabel="Play: A web UI for the Cohere Transcribe 2 speech to text models"
+&gt; &lt;/lite-youtube&gt;&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Update 8th December 2026&lt;/strong&gt;: Robert Wittams &lt;a href="https://robert.wittams.com/posts/earshot/"&gt;got a quantized version of Nano&lt;/a&gt; working in WebAssembly, so now you can &lt;a href="https://huggingface.co/spaces/rjwittams/earshot"&gt;run live transcription directly in your browser&lt;/a&gt;.&lt;/p&gt;
+    
+        &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/projects"&gt;projects&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/youtube"&gt;youtube&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/ai"&gt;ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/generative-ai"&gt;generative-ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/llms"&gt;llms&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/cohere"&gt;cohere&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/vibe-coding"&gt;vibe-coding&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/claude-code"&gt;claude-code&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/speech-to-text"&gt;speech-to-text&lt;/a&gt;&lt;/p&gt;
+    
+
+</summary><category term="projects"/><category term="youtube"/><category term="ai"/><category term="generative-ai"/><category term="llms"/><category term="cohere"/><category term="vibe-coding"/><category term="claude-code"/><category term="speech-to-text"/></entry><entry><title>datasette-llm 0.3a0</title><link href="https://simonwillison.net/2026/Dec/7/datasette-llm-2/" rel="alternate"/><published>2026-12-07T07:03:41+00:00</published><updated>2026-12-07T07:03:41+00:00</updated><id>https://simonwillison.net/2026/Dec/7/datasette-llm-2/</id><summary type="html">
+    
+        &lt;p&gt;&lt;strong&gt;Release:&lt;/strong&gt; &lt;a href="https://github.com/datasette/datasette-llm/releases/tag/0.3a0"&gt;datasette-llm 0.3a0&lt;/a&gt;&lt;/p&gt;
+        &lt;blockquote&gt;
+&lt;ul&gt;
+&lt;li&gt;Users with the new &lt;code&gt;manage-llm-models&lt;/code&gt; permission can choose the default model for each purpose, and which models are allowed or blocked, at &lt;code&gt;/-/llm&lt;/code&gt;. Settings in &lt;code&gt;datasette.yaml&lt;/code&gt; take priority. Changes are stored in Datasette's internal database, and the page shows a history of who changed what. &lt;a href="https://github.com/datasette/datasette-llm/pull/14"&gt;#14&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Today's &lt;a href="https://simonwillison.net/2026/Dec/7/llm/"&gt;advent calendar video&lt;/a&gt; includes a demo of this feature &lt;a href="https://www.youtube.com/watch?v=Sseapp4W3yk&amp;amp;t=266s"&gt;at 4m26s&lt;/a&gt;. It looks like this:&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://static.simonwillison.net/static/2026/datasette-llm-ui.webp" alt="Screenshot of a Datasette settings page. Manage LLMs. Choose which models Datasette plugins can use. Available models. Plugins can use: radio options &amp;quot;Every installed model that has an API key&amp;quot; (unselected) and &amp;quot;Only the models I choose&amp;quot; (selected), followed by removable chips for gpt-6-luna, gpt-6.2-astra and gpt-6.2-sol, and a &amp;quot;Choose models...&amp;quot; button. Default model: dropdown set to gpt-6-luna. API keys: checked checkbox &amp;quot;Hide models that don't have an API key&amp;quot;. A highlighted note reads: With these settings plugins can use 3 models, and will use gpt-6-luna unless they pick a different one. Purposes. Some plugins tell Datasette what they need a model for, such as writing SQL or extracting data. Each of those purposes is listed here. They use the settings above unless you change them, and a purpose can always use its own default model. A collapsed row: agent - Agent chat assistant for exploring and querying data - defaults to gpt-6-luna · 3 models enabled. A blue Save button, a &amp;quot;Clear settings made here&amp;quot; button, and the text: Last changed 2026-12-08T00:31:00Z by root. Change history. Every save on this page, newest first. 2026-12-08 00:31:00 UTC · root. Default model set to gpt-6-luna. Switched to only these models: gpt-6-luna, gpt-6.2-astra, gpt-6.2-sol"&gt;&lt;/p&gt;
+    
+    
+        &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/llm"&gt;llm&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/datasette"&gt;datasette&lt;/a&gt;&lt;/p&gt;
+    
+
+</summary><category term="llm"/><category term="datasette"/></entry><entry><title>LLM UI Smells &amp; How to Avoid Them</title><link href="https://simonwillison.net/2026/Dec/7/llm-ui-smells/" rel="alternate"/><published>2026-12-07T05:33:18+00:00</published><updated>2026-12-07T05:33:18+00:00</updated><id>https://simonwillison.net/2026/Dec/7/llm-ui-smells/</id><summary type="html">
+    
+&lt;p&gt;&lt;strong&gt;&lt;a href="https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb"&gt;LLM UI Smells &amp;amp; How to Avoid Them&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+Everyone is familiar with the tells of LLM-generated text - "worth naming", "No X, no Y", "that's why X mattered", &lt;a href="https://tools.simonwillison.net/llm-cliche-highlighter"&gt;etc&lt;/a&gt;. The more you lean into tools like Claude to help with UI design the more you start to notice the tells that show up in that context as well.&lt;/p&gt;
+&lt;p&gt;Taylor Finley collected a bunch of these in this handy Gist. There are plenty that I've encountered in &lt;a href="https://tools.simonwillison.net/"&gt;my own experiments&lt;/a&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Monospace "Eyebrows" &amp;amp; Tactical Furniture&lt;/strong&gt; - those weird little ALL CAPS sub-headings that Claude loves to put at the top of a page or section.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Context Leakage in Copy &amp;amp; Headers&lt;/strong&gt; where the model can't resist adding "All files processed locally in your browser" to any tool that uses &lt;code&gt;&amp;lt;input tye="file"&amp;gt;&lt;/code&gt; without uploading to a server.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;"Fingernail" Cards &amp;amp; Card Inception&lt;/strong&gt; - Claude loves those cards with a colored curved border on the top!&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Performative Marketing Copy&lt;/strong&gt;, which Taylor describes as "Every screen reads like an insecure startup landing page".&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The Gist &lt;a href="https://news.ycombinator.com/item?id=50783703#50785494"&gt;is designed&lt;/a&gt; to be pasted into an agent to have it run an audit pass. I tried it on one of my own projects and it spotted something I hadn't yet stamped out.
+
+    &lt;p&gt;&lt;small&gt;&lt;/small&gt;Via &lt;a href="https://news.ycombinator.com/item?id=50783703"&gt;Hacker News&lt;/a&gt;&lt;/small&gt;&lt;/p&gt;
+
+
+    &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/ai"&gt;ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/generative-ai"&gt;generative-ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/llms"&gt;llms&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/claude"&gt;claude&lt;/a&gt;&lt;/p&gt;
+
+
+
+</summary><category term="ai"/><category term="generative-ai"/><category term="llms"/><category term="claude"/></entry><entry><title>Datasette Apps - build custom HTML+JS apps against your data in Datasette (Datasette Advent Day 6)</title><link href="https://simonwillison.net/2026/Dec/6/datasette-apps/" rel="alternate"/><published>2026-12-06T21:40:29+00:00</published><updated>2026-12-06T21:40:29+00:00</updated><id>https://simonwillison.net/2026/Dec/6/datasette-apps/</id><summary type="html">
+    
+&lt;p&gt;&lt;strong&gt;&lt;a href="https://www.youtube.com/watch?v=nOL3aDkAjZg"&gt;Datasette Apps - build custom HTML+JS apps against your data in Datasette (Datasette Advent Day 6)&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+Datasette Apps are HTML+JavaScript applications that live inside Datasette, running in a sandbox that allows them controlled access to run queries against attached databases.&lt;/p&gt;
+&lt;p&gt;In this video demo I use Datasette Apps to build a custom dashboard app against iNaturalist pelican sightings data.&lt;/p&gt;
+&lt;p&gt;Read more about the plugin in the &lt;a href="https://github.com/datasette/datasette-apps"&gt;datasette-apps README&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;lite-youtube videoid="nOL3aDkAjZg" js-api="js-api"
+  title="Datasette Apps - build custom HTML+JS apps against your data in Datasette"
+  playlabel="Play: Datasette Apps - build custom HTML+JS apps against your data in Datasette"
+&gt; &lt;/lite-youtube&gt;
+
+
+    &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/datasette"&gt;datasette&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/datasette-apps"&gt;datasette-apps&lt;/a&gt;&lt;/p&gt;
+
+
+
+</summary><category term="datasette"/><category term="datasette-apps"/></entry><entry><title>Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 5)</title><link href="https://simonwillison.net/2026/Dec/5/datasette-agent/" rel="alternate"/><published>2026-12-05T23:57:34+00:00</published><updated>2026-12-05T23:57:34+00:00</updated><id>https://simonwillison.net/2026/Dec/5/datasette-agent/</id><summary type="html">
+    
+&lt;p&gt;&lt;strong&gt;&lt;a href="https://www.youtube.com/watch?v=K3cf-0cBg9A"&gt;Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 5)&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+A video introduction to &lt;a href="https://agent.datasette.io/"&gt;Datasette Agent&lt;/a&gt;, the AI assistant for Datasette that can help analyze and explore data held in a SQLite database.&lt;/p&gt;
+&lt;p&gt;This demo also shows Datasette Agent's integration with &lt;a href="https://charts.datasette.io/"&gt;Datasette Charts&lt;/a&gt;, including asking the agent to add annotations to a chart to explain a gap in the visualized data.&lt;/p&gt;
+&lt;p&gt;I recorded the video using the &lt;a href="https://agent.datasette.io/"&gt;agent.datasette.io&lt;/a&gt; preview instance, which you can sign in to with GitHub (authentication is there purely to discourage abuse) to try out Datasette Agent yourself.&lt;/p&gt;
+&lt;p&gt;&lt;lite-youtube videoid="K3cf-0cBg9A" js-api="js-api"
+  title="Datasette Agent - an AI assistant for analyzing data in SQLite"
+  playlabel="Play: Datasette Agent - an AI assistant for analyzing data in SQLite"
+&gt; &lt;/lite-youtube&gt;&lt;/p&gt;
+
+&lt;p&gt;I've also updated the &lt;a href="https://datasette.io/"&gt;datasette.io&lt;/a&gt; homepage to show the advent calendar:&lt;/p&gt;
+&lt;p&gt;&lt;img alt="The homepage now shows a grid of days, with 1 through 5 occupied by thumbnails of videos and the rest currently empty. At the top of the page is the most recent video - the Datasette Agent one - complete with a text description." src="https://static.simonwillison.net/static/2026/datasette-advent.webp"&gt;
+
+
+    &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/sqlite"&gt;sqlite&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/youtube"&gt;youtube&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/ai"&gt;ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/datasette"&gt;datasette&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/generative-ai"&gt;generative-ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/llms"&gt;llms&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/datasette-agent"&gt;datasette-agent&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/datasette-charts"&gt;datasette-charts&lt;/a&gt;&lt;/p&gt;
+
+
+
+</summary><category term="sqlite"/><category term="youtube"/><category term="ai"/><category term="datasette"/><category term="generative-ai"/><category term="llms"/><category term="datasette-agent"/><category term="datasette-charts"/></entry></feed>
