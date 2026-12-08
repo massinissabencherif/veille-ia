@@ -88,19 +88,19 @@
   sources_verif:
   - https://github.com/ServiceNow/ServiceNowDocs
 - id: servicenow-ia-actualites
-  nom: Actualité IA de ServiceNow (Google News)
+  nom: Actualité IA de ServiceNow (SiliconANGLE, étiquette servicenow)
   famille: ServiceNow
   priorite: P1
   type: rss
-  url: https://news.google.com/rss/search?q=%22Now+Assist%22+OR+%22ServiceNow+AI+Agents%22+OR+%22ServiceNow+Otto%22&hl=en-US&gl=US&ceid=US:en
+  url: https://siliconangle.com/tag/servicenow/feed/
   officiel: false
-  actif: false
-  certitude: moyenne
+  certitude: haute
   parametres: {}
-  notes: 'DÉSACTIVÉE le 2026-12-09 : robots.txt de news.google.com interdit /rss/search. Remplacement à trouver
-    (blog Otto refusé par Akamai, Google News interdit par robots.txt).'
+  notes: 'Remplace le blog Otto (403 Akamai, refus respecté) puis Google News (robots.txt interdit /rss/search).
+    Choisi le 2026-12-09 parmi 5 candidates d’Antigravity : robots.txt autorise, 30 entrées dont ~2/3 sur l’IA.
+    Couvre ServiceNow au sens large : filtrer Now Assist / IA à l’étape 3.'
   sources_verif:
-  - https://news.google.com/rss
+  - https://siliconangle.com/tag/servicenow/
 - id: mcp-registry
   nom: Registre MCP officiel
   famille: Registre

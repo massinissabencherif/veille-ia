@@ -11,7 +11,7 @@ Flux RSS/Atom réduits à leurs 8 premières entrées ; llms-full.txt tronqué �
 | claude-blog | 200 | 5084 | text/plain; charset=utf-8 |
 | openai-news | 200 | 5830 | text/xml; charset=utf-8 |
 | servicenow-docs-commits | 200 | 6672 | application/atom+xml; charset= |
-| servicenow-ia-actualites | ROBOTS | 0 | robots.txt interdit https://news.google.com/rss/search?q=%22Now+Assist%22+OR+%22ServiceNow+AI+Agents%22+OR+%22ServiceNow+Otto%22&hl=en-US&gl=US&ceid=US:en |
+| servicenow-ia-actualites | 200 | 28907 | application/rss+xml; charset=U (SiliconANGLE, 2026-12-09) |
 | mcp-registry | 200 | 90609 | application/json |
 | skills-sh | 200 | 917283 | text/html; charset=utf-8 |
 | claude-code-marketplaces | 200 | 120000 | text/plain; charset=utf-8 |
