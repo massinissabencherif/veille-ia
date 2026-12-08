@@ -2,24 +2,13 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
+from urllib.parse import quote
 
-from selectolax.lexbor import LexborHTMLParser as HTMLParser
-
+from veille.collecteurs._outils import date_iso_utc, texte_sans_html, url_http
 from veille.collecteurs.erreurs import ErreurCollecte
 from veille.http import ClientVeille
 from veille.modeles import Article, Source
-
-
-def _date_iso(valeur: str | None) -> datetime | None:
-    if not valeur:
-        return None
-    date = datetime.fromisoformat(valeur.replace("Z", "+00:00"))
-    return date if date.tzinfo else date.replace(tzinfo=timezone.utc)
-
-
-def _texte(valeur: str | None) -> str | None:
-    return HTMLParser(valeur).text(separator=" ", strip=True) if valeur else None
 
 
 def collecter(source: Source, client: ClientVeille, maintenant: datetime) -> list[Article]:
@@ -44,23 +33,28 @@ def collecter(source: Source, client: ClientVeille, maintenant: datetime) -> lis
         if reponse.status_code >= 400:
             raise ErreurCollecte(f"HTTP {reponse.status_code} pour Hacker News", http=reponse.status_code)
         try:
-            hits = reponse.json().get("hits", [])
+            donnees = reponse.json()
         except ValueError as erreur:
             raise ErreurCollecte("réponse JSON Hacker News illisible") from erreur
+        if not isinstance(donnees, dict) or not isinstance(donnees.get("hits"), list):
+            raise ErreurCollecte("réponse JSON Hacker News de forme inattendue")
 
-        for hit in hits:
-            identifiant = str(hit.get("objectID") or "")
-            titre = hit.get("title")
+        for hit in donnees["hits"]:
+            if not isinstance(hit, dict):
+                continue
+            identifiant = str(hit.get("objectID") or "").strip()
+            titre_brut = hit.get("title")
+            titre = titre_brut.strip() if isinstance(titre_brut, str) else ""
             if not identifiant or not titre or identifiant in vus:
                 continue
             vus.add(identifiant)
-            discussion = f"https://news.ycombinator.com/item?id={identifiant}"
+            discussion = f"https://news.ycombinator.com/item?id={quote(identifiant, safe='')}"
             articles.append(Article(
                 source_id=source.id,
                 titre=titre,
-                url=hit.get("url") or discussion,
-                date=_date_iso(hit.get("created_at")),
-                resume=_texte(hit.get("story_text")),
+                url=url_http(source.url, hit.get("url")) or discussion,
+                date=date_iso_utc(hit.get("created_at")),
+                resume=texte_sans_html(hit.get("story_text")),
                 extra={
                     "points": hit.get("points"),
                     "commentaires": hit.get("num_comments"),

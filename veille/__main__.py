@@ -27,10 +27,11 @@ def main(argv: list[str] | None = None) -> int:
     arguments = _analyseur().parse_args(argv)
     sources = charger_sources(arguments.sources)
     maintenant = datetime.now(timezone.utc)
+    jour = datetime.now().astimezone().date()
     with ClientVeille() as client:
         articles, resultats = collecter_tout(sources, client, maintenant, seulement=arguments.source)
-    rapport = rapport_markdown(resultats, sources, maintenant.date())
-    sous_dossier = ecrire_sortie(arguments.sortie, maintenant.date(), articles, resultats, rapport)
+    rapport = rapport_markdown(resultats, sources, jour)
+    sous_dossier = ecrire_sortie(arguments.sortie, jour, articles, resultats, rapport)
     nombre_ok = sum(resultat.statut == "OK" for resultat in resultats)
     print(sous_dossier / "rapport.md")
     print(f"{nombre_ok} / {len(resultats)} sources OK")

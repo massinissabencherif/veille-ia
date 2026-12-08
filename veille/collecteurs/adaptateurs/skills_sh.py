@@ -47,11 +47,17 @@ def _depuis_donnees_embarquees(source: Source, html: str) -> list[Article]:
 def _depuis_dom(source: Source, html: str) -> list[Article]:
     articles: list[Article] = []
     vus: set[str] = set()
+    hote_source = urlsplit(source.url).netloc.casefold()
     for lien in HTMLParser(html).css("a[href]"):
-        href = lien.attributes.get("href", "")
-        if not _CHEMIN_COMPETENCE.fullmatch(urlsplit(href).path):
+        href = lien.attributes.get("href") or ""
+        if not isinstance(href, str):
             continue
-        url = urljoin(source.url.rstrip("/") + "/", href.lstrip("/"))
+        morceaux_url = urlsplit(href)
+        if (morceaux_url.scheme or morceaux_url.netloc) and morceaux_url.netloc.casefold() != hote_source:
+            continue
+        if not _CHEMIN_COMPETENCE.fullmatch(morceaux_url.path):
+            continue
+        url = urljoin(source.url, morceaux_url.path)
         if url in vus:
             continue
         vus.add(url)

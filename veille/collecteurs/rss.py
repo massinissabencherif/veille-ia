@@ -6,8 +6,8 @@ from datetime import datetime, timezone
 from time import struct_time
 
 import feedparser
-from selectolax.lexbor import LexborHTMLParser as HTMLParser
 
+from veille.collecteurs._outils import texte_sans_html, url_http
 from veille.collecteurs.erreurs import ErreurCollecte
 from veille.http import ClientVeille
 from veille.modeles import Article, Source
@@ -16,18 +16,10 @@ from veille.modeles import Article, Source
 def _date_utc(valeur: struct_time | None) -> datetime | None:
     if not valeur:
         return None
-    return datetime(*valeur[:6], tzinfo=timezone.utc)
-
-
-def _texte_sans_html(valeur: str | None) -> str | None:
-    if not valeur:
+    try:
+        return datetime(*valeur[:6], tzinfo=timezone.utc)
+    except (TypeError, ValueError, OverflowError):
         return None
-    texte = HTMLParser(valeur).text(separator=" ", strip=True)
-    # Certains Atom encodent une seconde couche de balises en texte (notamment
-    # les descriptions de commits GitHub).
-    texte = HTMLParser(texte).text(separator=" ", strip=True)
-    texte = texte.replace("<", "").replace(">", "")
-    return texte or None
 
 
 def collecter(source: Source, client: ClientVeille, maintenant: datetime) -> list[Article]:
@@ -43,14 +35,15 @@ def collecter(source: Source, client: ClientVeille, maintenant: datetime) -> lis
 
     flux = feedparser.parse(reponse.content)
     entrees = flux.entries
-    if flux.bozo and not entrees:
+    if not entrees and (flux.bozo or not flux.get("version")):
         detail = str(getattr(flux, "bozo_exception", "format inconnu"))
         raise ErreurCollecte(f"flux RSS/Atom illisible : {detail}")
 
     articles: list[Article] = []
     for entree in entrees:
-        titre = entree.get("title")
-        lien = entree.get("link")
+        titre_brut = entree.get("title")
+        titre = titre_brut.strip() if isinstance(titre_brut, str) else ""
+        lien = url_http(source.url, entree.get("link"))
         if not titre or not lien:
             continue
         date = _date_utc(entree.get("published_parsed") or entree.get("updated_parsed"))
@@ -60,7 +53,7 @@ def collecter(source: Source, client: ClientVeille, maintenant: datetime) -> lis
             titre=titre,
             url=lien,
             date=date,
-            resume=_texte_sans_html(entree.get("summary")),
+            resume=texte_sans_html(entree.get("summary")),
             extra=extra,
         ))
     return articles

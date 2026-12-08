@@ -24,15 +24,16 @@ def rapport_markdown(resultats: list[ResultatSource], sources: list[Source], dat
         "",
         f"**{nombre_ok} / {len(resultats)} OK**",
         "",
-        "| Source | Statut | HTTP | Articles | Durée (ms) | Erreur |",
-        "| --- | --- | ---: | ---: | ---: | --- |",
+        "| Source | Statut | HTTP | Articles | Durée (ms) | Remarque | Erreur |",
+        "| --- | --- | ---: | ---: | ---: | --- | --- |",
     ]
     for resultat in resultats:
         source = par_id.get(resultat.source_id)
         nom = source.nom if source else resultat.source_id
         lignes.append(
             f"| {_cellule(nom)} | {resultat.statut} | {_cellule(resultat.http)} | "
-            f"{resultat.nb_articles} | {resultat.duree_ms} | {_cellule(resultat.erreur)} |"
+            f"{resultat.nb_articles} | {resultat.duree_ms} | {_cellule(resultat.remarque)} | "
+            f"{_cellule(resultat.erreur)} |"
         )
 
     inactives = [source for source in sources if not source.actif]

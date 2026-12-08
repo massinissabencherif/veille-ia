@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import json
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -23,7 +23,8 @@ def _source(identifiant: str, *, actif: bool = True) -> Source:
 
 
 class ClientFactice:
-    pass
+    dernier_statut = None
+    derniere_remarque = None
 
 
 def test_une_panne_ne_bloque_pas_les_autres(monkeypatch):
@@ -57,6 +58,38 @@ def test_source_vide_donne_vide(monkeypatch):
     monkeypatch.setattr(orchestration, "collecteur_pour", lambda _s: lambda *_a: [])
     _, resultats = orchestration.collecter_tout([_source("x")], ClientFactice(), MAINTENANT)
     assert resultats[0].statut == "VIDE"
+
+
+def test_code_http_de_la_derniere_reponse_est_reporte_et_reinitialise(monkeypatch):
+    client = ClientFactice()
+    appels = 0
+
+    def choisir(_source):
+        def collecter(source, client_recu, _maintenant):
+            nonlocal appels
+            assert client_recu.dernier_statut is None
+            appels += 1
+            client_recu.dernier_statut = 200 + appels
+            return [Article(source_id=source.id, titre="Article", url="https://ok.test/article")]
+        return collecter
+
+    monkeypatch.setattr(orchestration, "collecteur_pour", choisir)
+    _, resultats = orchestration.collecter_tout([_source("a"), _source("b")], client, MAINTENANT)
+    assert [resultat.http for resultat in resultats] == [201, 202]
+
+
+def test_remarque_est_reportee_et_affichee(monkeypatch):
+    client = ClientFactice()
+
+    def collecter(source, client_recu, _maintenant):
+        client_recu.derniere_remarque = "plafond de 5 pages atteint"
+        return [Article(source_id=source.id, titre="Article", url="https://ok.test/article")]
+
+    monkeypatch.setattr(orchestration, "collecteur_pour", lambda _source: collecter)
+    _, resultats = orchestration.collecter_tout([_source("mcp")], client, MAINTENANT)
+    assert resultats[0].remarque == "plafond de 5 pages atteint"
+    rapport = rapport_markdown(resultats, [_source("mcp")], date(2026, 12, 9))
+    assert "| Remarque |" in rapport and "plafond de 5 pages atteint" in rapport
 
 
 def test_sources_inactives_ignorees(monkeypatch):
@@ -100,3 +133,29 @@ def test_cli_code_de_sortie(monkeypatch, tmp_path: Path, statuts: list[str], att
     monkeypatch.setattr(commande, "charger_sources", lambda _p: sources)
     monkeypatch.setattr(commande, "collecter_tout", lambda *_a, **_k: ([], resultats))
     assert commande.main(["collecter", "--sortie", str(tmp_path)]) == attendu
+
+
+def test_cli_garde_la_fenetre_utc_mais_date_la_sortie_en_heure_locale(monkeypatch, tmp_path: Path):
+    class DateHeureFactice(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            if tz is not None:
+                return cls(2026, 12, 9, 23, 30, tzinfo=timezone.utc)
+            return cls(2026, 12, 10, 0, 30, tzinfo=timezone(timedelta(hours=1)))
+
+    source = _source("x")
+    maintenant_recu = None
+
+    def collecter(_sources, _client, maintenant, seulement=None):
+        nonlocal maintenant_recu
+        maintenant_recu = maintenant
+        return [], [ResultatSource(source_id="x", statut="VIDE")]
+
+    monkeypatch.setattr(commande, "datetime", DateHeureFactice)
+    monkeypatch.setattr(commande, "charger_sources", lambda _p: [source])
+    monkeypatch.setattr(commande, "collecter_tout", collecter)
+    assert commande.main(["collecter", "--sortie", str(tmp_path)]) == 0
+    assert maintenant_recu == datetime(2026, 12, 9, 23, 30, tzinfo=timezone.utc)
+    assert (tmp_path / "2026-12-10" / "rapport.md").read_text().startswith(
+        "# Rapport de collecte — 2026-12-10"
+    )

@@ -12,9 +12,9 @@ from veille.modeles import Article, Source
 _TITRE_SECTION = re.compile(r"^##\s+(.+?)\s*$")
 _ENTREE = re.compile(r"^-\s+\[([^]]+)]\((https://[^)]+)\)(?::\s*(.*))?$")
 _SECTIONS_CATALOGUE = {
-    "top skills (by installs and stars)": "skill",
-    "top mcp servers (by stars)": "mcp",
-    "top marketplaces (by stars and plugin count)": "marketplace",
+    "top skills": "skill",
+    "top mcp servers": "mcp",
+    "top marketplaces": "marketplace",
     "top plugins": "plugin",
 }
 
@@ -32,7 +32,11 @@ def collecter(source: Source, client: ClientVeille, maintenant: datetime) -> lis
     for ligne in reponse.text.splitlines():
         titre_section = _TITRE_SECTION.match(ligne)
         if titre_section:
-            categorie = _SECTIONS_CATALOGUE.get(titre_section.group(1).strip().lower())
+            section = titre_section.group(1).strip().lower()
+            categorie = next(
+                (valeur for prefixe, valeur in _SECTIONS_CATALOGUE.items() if section.startswith(prefixe)),
+                None,
+            )
             continue
         if not categorie:
             continue

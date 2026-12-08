@@ -41,6 +41,8 @@ class ClientVeille:
         self.attente_s = attente_s
         self.respecter_robots = respecter_robots
         self._robots: dict[str, RobotFileParser | None] = {}
+        self.dernier_statut: int | None = None
+        self.derniere_remarque: str | None = None
 
     def _robots_de(self, url: str) -> RobotFileParser | None:
         morceaux = urlsplit(url)
@@ -75,6 +77,7 @@ class ClientVeille:
                 if essai == self.tentatives:
                     raise
             else:
+                self.dernier_statut = reponse.status_code
                 if reponse.status_code < 500 or essai == self.tentatives:
                     return reponse
             time.sleep(self.attente_s * (essai + 1))

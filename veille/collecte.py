@@ -25,6 +25,8 @@ def collecter_tout(
     resultats: list[ResultatSource] = []
 
     for source in a_traiter:
+        client.dernier_statut = None
+        client.derniere_remarque = None
         debut = perf_counter()
         try:
             articles = collecteur_pour(source)(source, client, maintenant)
@@ -32,30 +34,37 @@ def collecter_tout(
             resultats.append(ResultatSource(
                 source_id=source.id,
                 statut="KO",
+                http=client.dernier_statut,
                 duree_ms=round((perf_counter() - debut) * 1000),
                 erreur="robots.txt interdit",
+                remarque=client.derniere_remarque,
             ))
         except ErreurCollecte as erreur:
             resultats.append(ResultatSource(
                 source_id=source.id,
                 statut="KO",
-                http=erreur.http,
+                http=erreur.http if erreur.http is not None else client.dernier_statut,
                 duree_ms=round((perf_counter() - debut) * 1000),
                 erreur=str(erreur),
+                remarque=client.derniere_remarque,
             ))
         except Exception as erreur:  # une source défectueuse ne doit jamais arrêter les suivantes
             resultats.append(ResultatSource(
                 source_id=source.id,
                 statut="KO",
+                http=client.dernier_statut,
                 duree_ms=round((perf_counter() - debut) * 1000),
                 erreur=f"{type(erreur).__name__}: {erreur}",
+                remarque=client.derniere_remarque,
             ))
         else:
             tous_les_articles.extend(articles)
             resultats.append(ResultatSource(
                 source_id=source.id,
                 statut="OK" if articles else "VIDE",
+                http=client.dernier_statut,
                 nb_articles=len(articles),
                 duree_ms=round((perf_counter() - debut) * 1000),
+                remarque=client.derniere_remarque,
             ))
     return tous_les_articles, resultats
