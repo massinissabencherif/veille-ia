@@ -1,0 +1,467 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	xmlns:company="http://purl.org/rss/1.0/modules/company" >
+
+<channel>
+	<title>#ServiceNow - SiliconANGLE</title>
+	<atom:link href="https://siliconangle.com/tag/servicenow/feed/" rel="self" type="application/rss+xml" />
+	<link>https://siliconangle.com/tag/servicenow/</link>
+	<description>Extracting the signal from the noise.</description>
+	<lastBuildDate>Sun, 06 Dec 2026 18:59:02 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=7.1.5</generator>
+	<item>
+		<title>Netwrix shows security teams which sensitive data their AI agents can reach</title>
+		<link>https://siliconangle.com/2026/12/07/netwrix-shows-security-teams-which-sensitive-data-their-ai-agents-can-reach/</link>
+		
+		<dc:creator><![CDATA[Duncan Riley]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 13:00:41 +0000</pubDate>
+				<category><![CDATA[NEWS]]></category>
+		<category><![CDATA[Security]]></category>
+		<category><![CDATA[The-Latest]]></category>
+		<category><![CDATA[#ServiceNow]]></category>
+		<category><![CDATA[Agent 365]]></category>
+		<category><![CDATA[AI agent security]]></category>
+		<category><![CDATA[AI agents]]></category>
+		<category><![CDATA[Amazon]]></category>
+		<category><![CDATA[Amazon Bedrock]]></category>
+		<category><![CDATA[Azure AI Foundry]]></category>
+		<category><![CDATA[ChatGPT Enterprise]]></category>
+		<category><![CDATA[Copilot Studio]]></category>
+		<category><![CDATA[CrowdStrike]]></category>
+		<category><![CDATA[data security]]></category>
+		<category><![CDATA[gartner]]></category>
+		<category><![CDATA[Gartner Identity & Access Management Summit]]></category>
+		<category><![CDATA[GitHub]]></category>
+		<category><![CDATA[google]]></category>
+		<category><![CDATA[Google Vertex AI]]></category>
+		<category><![CDATA[Grady Summers]]></category>
+		<category><![CDATA[Jeff Warren]]></category>
+		<category><![CDATA[Kubernetes]]></category>
+		<category><![CDATA[Microsoft]]></category>
+		<category><![CDATA[Microsoft Copilot]]></category>
+		<category><![CDATA[Microsoft Defender for Endpoint]]></category>
+		<category><![CDATA[midsize organizations]]></category>
+		<category><![CDATA[NetWrix]]></category>
+		<category><![CDATA[Netwrix 1Secure]]></category>
+		<category><![CDATA[Netwrix Endpoint Protector]]></category>
+		<category><![CDATA[nonhuman identities]]></category>
+		<category><![CDATA[okta]]></category>
+		<category><![CDATA[salesforce]]></category>
+		<category><![CDATA[Salesforce Agentforce]]></category>
+		<category><![CDATA[sensitive data]]></category>
+		<category><![CDATA[Shadow AI]]></category>
+		<category><![CDATA[Tanium]]></category>
+		<guid isPermaLink="false">https://siliconangle.com/?p=856837</guid>
+
+					<description><![CDATA[<p>Identity and data security company Netwrix Corp. today announced new artificial intelligence agent security capabilities for its Netwrix 1Secure platform. The offering is designed to give information technology and security teams at midsized organizations a single view of the AI agents running across more than 30 platforms and the sensitive data each one can reach. [&#8230;]</p>
+<p>The post <a href="https://siliconangle.com/2026/12/07/netwrix-shows-security-teams-which-sensitive-data-their-ai-agents-can-reach/">Netwrix shows security teams which sensitive data their AI agents can reach</a> appeared first on <a href="https://siliconangle.com">SiliconANGLE</a>.</p>
+]]></description>
+		
+		
+		
+		<enclosure url="https://images.siliconangle.com/blogs.dir/1/files/2026/12/netwrix.png" length="291200" type="image/png" />
+<media:content xmlns:media="http://search.yahoo.com/mrss/" url="https://images.siliconangle.com/blogs.dir/1/files/2026/12/netwrix.png" medium="image" type="image/png">
+  <media:copyright>SiliconANGLE</media:copyright>
+  <media:title></media:title>
+  <media:description type="html"><![CDATA[]]></media:description>
+</media:content>
+<media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://images.siliconangle.com/blogs.dir/1/files/2026/12/netwrix.png" />
+	</item><item>
+		<title>How AI and emerging applications are reshaping enterprise software procurement: Inside the AWS Marketplace Series</title>
+		<link>https://siliconangle.com/2026/12/04/software-growth-aws-marketplace-thecube-awsmarketplaceseries/</link>
+		
+		<dc:creator><![CDATA[Mark Albertson]]></dc:creator>
+		<pubDate>Fri, 04 Dec 2026 15:10:15 +0000</pubDate>
+				<category><![CDATA[AI]]></category>
+		<category><![CDATA[Cube Event Coverage]]></category>
+		<category><![CDATA[NEWS]]></category>
+		<category><![CDATA[#ServiceNow]]></category>
+		<category><![CDATA[#theCube]]></category>
+		<category><![CDATA[Adobe]]></category>
+		<category><![CDATA[AWS Marketplace listings]]></category>
+		<category><![CDATA[AWS Marketplace Series 2026]]></category>
+		<category><![CDATA[AWS partners]]></category>
+		<category><![CDATA[AWSMarketplaceSeries]]></category>
+		<category><![CDATA[AWSMarketplaceSeries26eventpage]]></category>
+		<category><![CDATA[Cloud Marketplace]]></category>
+		<category><![CDATA[Cloud procurement]]></category>
+		<category><![CDATA[demand generation]]></category>
+		<category><![CDATA[enterprise procurement]]></category>
+		<category><![CDATA[enterprise software purchasing]]></category>
+		<category><![CDATA[enterprise software sales]]></category>
+		<category><![CDATA[Matt Yanchyshyn]]></category>
+		<category><![CDATA[MCP]]></category>
+		<category><![CDATA[partner go-to-market]]></category>
+		<category><![CDATA[salesforce]]></category>
+		<category><![CDATA[software discovery]]></category>
+		<category><![CDATA[WorkDay]]></category>
+		<guid isPermaLink="false">https://siliconangle.com/?p=841438</guid>
+
+					<description><![CDATA[<p>The AWS Marketplace, where companies can find and deploy solutions from Amazon Web Services Inc. partners, also offers a roadmap for where software growth is headed. When AWS added an AI agents and tools section to Marketplace in July 2025, the category took off. Exceeding initial projections of 50 partners, the category launched with 900 [&#8230;]</p>
+<p>The post <a href="https://siliconangle.com/2026/12/04/software-growth-aws-marketplace-thecube-awsmarketplaceseries/">How AI and emerging applications are reshaping enterprise software procurement: Inside the AWS Marketplace Series</a> appeared first on <a href="https://siliconangle.com">SiliconANGLE</a>.</p>
+]]></description>
+		
+		
+		
+		<category domain="http://rss.financialcontent.com/stocksymbol">NASDAQ:AMZN</category>
+<enclosure url="https://images.siliconangle.com/blogs.dir/1/files/2026/09/AWS-Marketplace-Series.jpg" length="207805" type="image/jpeg" />
+<media:content xmlns:media="http://search.yahoo.com/mrss/" url="https://images.siliconangle.com/blogs.dir/1/files/2026/09/AWS-Marketplace-Series.jpg" medium="image" type="image/jpeg">
+  <media:copyright>SiliconANGLE</media:copyright>
+  <media:title></media:title>
+  <media:description type="html"><![CDATA[]]></media:description>
+</media:content>
+<media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://images.siliconangle.com/blogs.dir/1/files/2026/09/AWS-Marketplace-Series.jpg" />
+	</item><item>
+		<title>Metano launches with $12M to help enterprises secure AI agents</title>
+		<link>https://siliconangle.com/2026/11/19/metano-launches-with-12m-to-help-enterprises-secure-ai-agents/</link>
+		
+		<dc:creator><![CDATA[Duncan Riley]]></dc:creator>
+		<pubDate>Thu, 19 Nov 2026 13:00:09 +0000</pubDate>
+				<category><![CDATA[NEWS]]></category>
+		<category><![CDATA[Security]]></category>
+		<category><![CDATA[The-Latest]]></category>
+		<category><![CDATA[#ServiceNow]]></category>
+		<category><![CDATA[360 ONE]]></category>
+		<category><![CDATA[AI]]></category>
+		<category><![CDATA[AI agent security]]></category>
+		<category><![CDATA[AI agents]]></category>
+		<category><![CDATA[artificial intelligence]]></category>
+		<category><![CDATA[Correlation Ventures]]></category>
+		<category><![CDATA[Eval Edition]]></category>
+		<category><![CDATA[FireEye]]></category>
+		<category><![CDATA[funding]]></category>
+		<category><![CDATA[High Alpha]]></category>
+		<category><![CDATA[hive]]></category>
+		<category><![CDATA[Mark Fernandes]]></category>
+		<category><![CDATA[MARS Labs]]></category>
+		<category><![CDATA[MCP]]></category>
+		<category><![CDATA[Metano]]></category>
+		<category><![CDATA[Metano Inc.]]></category>
+		<category><![CDATA[Microsoft]]></category>
+		<category><![CDATA[MITRE]]></category>
+		<category><![CDATA[MITRE ATLAS]]></category>
+		<category><![CDATA[Model Context Protocol]]></category>
+		<category><![CDATA[Neelima Rustagi]]></category>
+		<category><![CDATA[okta]]></category>
+		<category><![CDATA[Okta Integration Network]]></category>
+		<category><![CDATA[OWASP]]></category>
+		<category><![CDATA[OWASP Top 10 for Agentic Applications]]></category>
+		<category><![CDATA[Palo Alto Networks]]></category>
+		<category><![CDATA[Ratnesh Pandey]]></category>
+		<category><![CDATA[saas]]></category>
+		<category><![CDATA[security]]></category>
+		<category><![CDATA[seed round]]></category>
+		<category><![CDATA[Sierra Ventures]]></category>
+		<category><![CDATA[Sigmoid]]></category>
+		<category><![CDATA[Srivatsa Ramarao]]></category>
+		<category><![CDATA[startup]]></category>
+		<category><![CDATA[Streamvector]]></category>
+		<category><![CDATA[zscaler]]></category>
+		<guid isPermaLink="false">https://siliconangle.com/?p=854967</guid>
+
+					<description><![CDATA[<p>Artificial intelligence agent security startup Metano Inc. today launched with $12 million in funding to help enterprises secure AI agents across endpoints, cloud infrastructure and software-as-a-service applications. Metano&#8217;s platform is aimed at giving enterprises consistent visibility and control over AI agents, bringing together agent discovery, context-aware threat detection and real-time enforcement in a single layer. [&#8230;]</p>
+<p>The post <a href="https://siliconangle.com/2026/11/19/metano-launches-with-12m-to-help-enterprises-secure-ai-agents/">Metano launches with $12M to help enterprises secure AI agents</a> appeared first on <a href="https://siliconangle.com">SiliconANGLE</a>.</p>
+]]></description>
+		
+		
+		
+		<enclosure url="https://images.siliconangle.com/blogs.dir/1/files/2026/11/metano.png" length="33106" type="image/png" />
+<media:content xmlns:media="http://search.yahoo.com/mrss/" url="https://images.siliconangle.com/blogs.dir/1/files/2026/11/metano.png" medium="image" type="image/png">
+  <media:copyright>SiliconANGLE</media:copyright>
+  <media:title></media:title>
+  <media:description type="html"><![CDATA[]]></media:description>
+</media:content>
+<media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://images.siliconangle.com/blogs.dir/1/files/2026/11/metano.png" />
+	</item><item>
+		<title>Nvidia CEO Jensen Huang&#8217;s abrupt departure shakes AI industry&#8217;s foundations</title>
+		<link>https://siliconangle.com/2026/11/13/nvidia-ceo-jensen-huangs-abrupt-departure-shakes-ai-industrys-foundations/</link>
+		
+		<dc:creator><![CDATA[Robert Hof]]></dc:creator>
+		<pubDate>Fri, 13 Nov 2026 15:00:16 +0000</pubDate>
+				<category><![CDATA[AI]]></category>
+		<category><![CDATA[NEWS]]></category>
+		<category><![CDATA[The-Latest]]></category>
+		<category><![CDATA[#kubecon]]></category>
+		<category><![CDATA[#ServiceNow]]></category>
+		<category><![CDATA[Adobe]]></category>
+		<category><![CDATA[AI chip]]></category>
+		<category><![CDATA[Alphabet]]></category>
+		<category><![CDATA[Amazon]]></category>
+		<category><![CDATA[Amazon web services]]></category>
+		<category><![CDATA[AMD]]></category>
+		<category><![CDATA[Anthropic]]></category>
+		<category><![CDATA[Applied Materials]]></category>
+		<category><![CDATA[artificial intelligence]]></category>
+		<category><![CDATA[aws]]></category>
+		<category><![CDATA[Broadcom]]></category>
+		<category><![CDATA[Cerebras]]></category>
+		<category><![CDATA[Cisco]]></category>
+		<category><![CDATA[CoreWeave]]></category>
+		<category><![CDATA[Cyber]]></category>
+		<category><![CDATA[cybersecurity]]></category>
+		<category><![CDATA[Drone+]]></category>
+		<category><![CDATA[enterprise]]></category>
+		<category><![CDATA[generative AI]]></category>
+		<category><![CDATA[google]]></category>
+		<category><![CDATA[ibm]]></category>
+		<category><![CDATA[Infra]]></category>
+		<category><![CDATA[Jensen Huang]]></category>
+		<category><![CDATA[KubeCon NA 2026]]></category>
+		<category><![CDATA[Mercor]]></category>
+		<category><![CDATA[Meta]]></category>
+		<category><![CDATA[Nebius]]></category>
+		<category><![CDATA[Nvidia]]></category>
+		<category><![CDATA[Path Robotics]]></category>
+		<category><![CDATA[Red Hat]]></category>
+		<category><![CDATA[security]]></category>
+		<category><![CDATA[This Week in Enterprise]]></category>
+		<category><![CDATA[TPU]]></category>
+		<category><![CDATA[wing]]></category>
+		<guid isPermaLink="false">https://siliconangle.com/?p=853434</guid>
+
+					<description><![CDATA[<p>Oh, Jensen&#8230; really? Honeypot or not, the Chinese executive/accused spy with whom Nvidia CEO Jensen Huang admitted an affair this week should have been a flashing red light to him. So should fraternizing with one of your own VPs &#8212; and reportedly another employee too! In the end, all that, and maybe more to come, was [&#8230;]</p>
+<p>The post <a href="https://siliconangle.com/2026/11/13/nvidia-ceo-jensen-huangs-abrupt-departure-shakes-ai-industrys-foundations/">Nvidia CEO Jensen Huang&#8217;s abrupt departure shakes AI industry&#8217;s foundations</a> appeared first on <a href="https://siliconangle.com">SiliconANGLE</a>.</p>
+]]></description>
+		
+		
+		
+		<category domain="http://rss.financialcontent.com/stocksymbol">NASDAQ:GOOGL</category>
+<category domain="http://rss.financialcontent.com/stocksymbol">NASDAQ:NBIS</category>
+<category domain="http://rss.financialcontent.com/stocksymbol">NASDAQ:CSCO</category>
+<category domain="http://rss.financialcontent.com/stocksymbol">NASDAQ:AMAT</category>
+<category domain="http://rss.financialcontent.com/stocksymbol">NASDAQ:CBRS</category>
+<category domain="http://rss.financialcontent.com/stocksymbol">NASDAQ:META</category>
+<category domain="http://rss.financialcontent.com/stocksymbol">NYSE:IBM</category>
+<category domain="http://rss.financialcontent.com/stocksymbol">NASDAQ:CVLT</category>
+<category domain="http://rss.financialcontent.com/stocksymbol">NASDAQ:GEMI</category>
+<category domain="http://rss.financialcontent.com/stocksymbol">NASDAQ:NVDA</category>
+<category domain="http://rss.financialcontent.com/stocksymbol">NASDAQ:ADBE</category>
+<category domain="http://rss.financialcontent.com/stocksymbol">NASDAQ:AMD</category>
+<category domain="http://rss.financialcontent.com/stocksymbol">NYSE:NOW</category>
+<enclosure url="https://images.siliconangle.com/blogs.dir/1/files/2026/11/jensendown2-scaled.gif" length="427463" type="image/gif" />
+<media:content xmlns:media="http://search.yahoo.com/mrss/" url="https://images.siliconangle.com/blogs.dir/1/files/2026/11/jensendown2-scaled.gif" medium="image" type="image/gif">
+  <media:copyright>SiliconANGLE</media:copyright>
+  <media:title></media:title>
+  <media:description type="html"><![CDATA[]]></media:description>
+</media:content>
+<media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://images.siliconangle.com/blogs.dir/1/files/2026/11/jensendown2-scaled.gif" />
+	</item><item>
+		<title>As Anthropic finally files for its IPO, rising risks aren&#8217;t slowing the AI buildout &#8211; yet</title>
+		<link>https://siliconangle.com/2026/10/30/as-anthropic-finally-files-for-ipo-rising-risks-arent-slowing-the-ai-buildout-yet/</link>
+		
+		<dc:creator><![CDATA[Robert Hof]]></dc:creator>
+		<pubDate>Fri, 30 Oct 2026 15:30:08 +0000</pubDate>
+				<category><![CDATA[AI]]></category>
+		<category><![CDATA[NEWS]]></category>
+		<category><![CDATA[The-Latest]]></category>
+		<category><![CDATA[#ServiceNow]]></category>
+		<category><![CDATA[agent]]></category>
+		<category><![CDATA[agentic AI]]></category>
+		<category><![CDATA[AI agent]]></category>
+		<category><![CDATA[Alphabet]]></category>
+		<category><![CDATA[Amazon]]></category>
+		<category><![CDATA[Anthropic]]></category>
+		<category><![CDATA[artificial intelligence]]></category>
+		<category><![CDATA[Bedrock Robotics]]></category>
+		<category><![CDATA[Cadence]]></category>
+		<category><![CDATA[Cisco]]></category>
+		<category><![CDATA[Coinbase]]></category>
+		<category><![CDATA[Cyber]]></category>
+		<category><![CDATA[cybersecurity]]></category>
+		<category><![CDATA[dell]]></category>
+		<category><![CDATA[Elon Musk]]></category>
+		<category><![CDATA[enterprise]]></category>
+		<category><![CDATA[Extreme Networks]]></category>
+		<category><![CDATA[Fortinet]]></category>
+		<category><![CDATA[generative AI]]></category>
+		<category><![CDATA[google]]></category>
+		<category><![CDATA[Infra]]></category>
+		<category><![CDATA[Intel]]></category>
+		<category><![CDATA[IPO]]></category>
+		<category><![CDATA[layoffs]]></category>
+		<category><![CDATA[Microsoft]]></category>
+		<category><![CDATA[Network]]></category>
+		<category><![CDATA[Networking]]></category>
+		<category><![CDATA[NXP]]></category>
+		<category><![CDATA[OpenAI]]></category>
+		<category><![CDATA[paypal]]></category>
+		<category><![CDATA[Quantum]]></category>
+		<category><![CDATA[robot]]></category>
+		<category><![CDATA[robotics]]></category>
+		<category><![CDATA[samsung]]></category>
+		<category><![CDATA[SAP]]></category>
+		<category><![CDATA[security]]></category>
+		<category><![CDATA[This Week in Enterprise]]></category>
+		<category><![CDATA[Upwind]]></category>
+		<guid isPermaLink="false">https://siliconangle.com/?p=851789</guid>
+
+					<description><![CDATA[<p>The other artificial intelligence shoe dropped this week, as Anthropic filed for what surely will be the second blockbuster AI initial public offering of stock this year. Nearly 70,000 words in the filing list a ton of risks, but in short, it&#8217;s making unimaginably huge bets on buying computing power, it&#8217;s uncertain on how long [&#8230;]</p>
+<p>The post <a href="https://siliconangle.com/2026/10/30/as-anthropic-finally-files-for-ipo-rising-risks-arent-slowing-the-ai-buildout-yet/">As Anthropic finally files for its IPO, rising risks aren&#8217;t slowing the AI buildout &#8211; yet</a> appeared first on <a href="https://siliconangle.com">SiliconANGLE</a>.</p>
+]]></description>
+		
+		
+		
+		<category domain="http://rss.financialcontent.com/stocksymbol">NASDAQ:CSCO</category>
+<category domain="http://rss.financialcontent.com/stocksymbol">NASDAQ:AMZN</category>
+<category domain="http://rss.financialcontent.com/stocksymbol">NASDAQ:INTC</category>
+<category domain="http://rss.financialcontent.com/stocksymbol">NASDAQ:GOOGL</category>
+<category domain="http://rss.financialcontent.com/stocksymbol">NASDAQ:MSFT</category>
+<category domain="http://rss.financialcontent.com/stocksymbol">NYSE:NOW</category>
+<enclosure url="https://images.siliconangle.com/blogs.dir/1/files/2026/10/IPO-or-Bust-Rocket-Ride-1.png" length="2016865" type="image/png" />
+<media:content xmlns:media="http://search.yahoo.com/mrss/" url="https://images.siliconangle.com/blogs.dir/1/files/2026/10/IPO-or-Bust-Rocket-Ride-1.png" medium="image" type="image/png">
+  <media:copyright>SiliconANGLE</media:copyright>
+  <media:title></media:title>
+  <media:description type="html"><![CDATA[]]></media:description>
+</media:content>
+<media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://images.siliconangle.com/blogs.dir/1/files/2026/10/IPO-or-Bust-Rocket-Ride-1.png" />
+	</item><item>
+		<title>Serval raises $150M at $3B valuation to bring its automation agents beyond IT</title>
+		<link>https://siliconangle.com/2026/10/29/serval-raises-150m-at-3b-valuation-to-bring-its-automation-agents-beyond-it/</link>
+		
+		<dc:creator><![CDATA[Duncan Riley]]></dc:creator>
+		<pubDate>Thu, 29 Oct 2026 13:00:58 +0000</pubDate>
+				<category><![CDATA[Apps]]></category>
+		<category><![CDATA[NEWS]]></category>
+		<category><![CDATA[The-Latest]]></category>
+		<category><![CDATA[#ServiceNow]]></category>
+		<category><![CDATA[AI agents]]></category>
+		<category><![CDATA[Alex McLeod]]></category>
+		<category><![CDATA[Anas Biad]]></category>
+		<category><![CDATA[automation]]></category>
+		<category><![CDATA[Catalyst]]></category>
+		<category><![CDATA[Conviction Capital]]></category>
+		<category><![CDATA[Elad Gil]]></category>
+		<category><![CDATA[Enterprise Service Management]]></category>
+		<category><![CDATA[Evantic Capital]]></category>
+		<category><![CDATA[first round capital]]></category>
+		<category><![CDATA[Fox]]></category>
+		<category><![CDATA[funding]]></category>
+		<category><![CDATA[General Catalyst]]></category>
+		<category><![CDATA[headline]]></category>
+		<category><![CDATA[IT service management]]></category>
+		<category><![CDATA[Jake Stauch]]></category>
+		<category><![CDATA[Live Nation Entertainment]]></category>
+		<category><![CDATA[ProServal]]></category>
+		<category><![CDATA[Redpoint Ventures]]></category>
+		<category><![CDATA[Sequoia Capital]]></category>
+		<category><![CDATA[Series C]]></category>
+		<category><![CDATA[Serval]]></category>
+		<category><![CDATA[Startups]]></category>
+		<category><![CDATA[venture capital]]></category>
+		<category><![CDATA[wpp]]></category>
+		<guid isPermaLink="false">https://siliconangle.com/?p=852143</guid>
+
+					<description><![CDATA[<p>Enterprise service management startup Serval Inc. announced today it has raised $150 million in new funding at a $3 billion valuation to bring its automation agents to more departments beyond information technology. Serval offers a service management platform where staff describe a workflow in plain language and artificial intelligence agents write the automation, then use [&#8230;]</p>
+<p>The post <a href="https://siliconangle.com/2026/10/29/serval-raises-150m-at-3b-valuation-to-bring-its-automation-agents-beyond-it/">Serval raises $150M at $3B valuation to bring its automation agents beyond IT</a> appeared first on <a href="https://siliconangle.com">SiliconANGLE</a>.</p>
+]]></description>
+		
+		
+		
+		<enclosure url="https://images.siliconangle.com/blogs.dir/1/files/2026/10/serval.png" length="864343" type="image/png" />
+<media:content xmlns:media="http://search.yahoo.com/mrss/" url="https://images.siliconangle.com/blogs.dir/1/files/2026/10/serval.png" medium="image" type="image/png">
+  <media:copyright>SiliconANGLE</media:copyright>
+  <media:title></media:title>
+  <media:description type="html"><![CDATA[]]></media:description>
+</media:content>
+<media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://images.siliconangle.com/blogs.dir/1/files/2026/10/serval.png" />
+	</item><item>
+		<title>ServiceNow shares drop 18% after mixed earnings results</title>
+		<link>https://siliconangle.com/2026/10/28/servicenow-shares-drop-18-after-mixed-third-quarter-results/</link>
+		
+		<dc:creator><![CDATA[Maria Deutscher]]></dc:creator>
+		<pubDate>Thu, 29 Oct 2026 01:18:54 +0000</pubDate>
+				<category><![CDATA[Cloud]]></category>
+		<category><![CDATA[NEWS]]></category>
+		<category><![CDATA[The-Latest]]></category>
+		<category><![CDATA[#ServiceNow]]></category>
+		<category><![CDATA[AI]]></category>
+		<category><![CDATA[ChatGPT]]></category>
+		<category><![CDATA[earnings report]]></category>
+		<category><![CDATA[EmployeeWorks]]></category>
+		<category><![CDATA[ITSM]]></category>
+		<category><![CDATA[OpenAI]]></category>
+		<category><![CDATA[third quarter]]></category>
+		<guid isPermaLink="false">https://siliconangle.com/?p=852347</guid>
+
+					<description><![CDATA[<p>Shares of ServiceNow Inc. dropped 18% in after-hours trading today after it posted quarterly results that topped its internal guidance, but mostly fell short of analyst expectations. ServiceNow is best known for its ITSM, or information technology service management, platform. Enterprise IT teams use it to deliver technical support to employees and coordinate infrastructure upgrades. [&#8230;]</p>
+<p>The post <a href="https://siliconangle.com/2026/10/28/servicenow-shares-drop-18-after-mixed-third-quarter-results/">ServiceNow shares drop 18% after mixed earnings results</a> appeared first on <a href="https://siliconangle.com">SiliconANGLE</a>.</p>
+]]></description>
+		
+		
+		
+		<category domain="http://rss.financialcontent.com/stocksymbol">NYSE:NOW</category>
+<enclosure url="https://images.siliconangle.com/blogs.dir/1/files/2026/10/ServiceNow.png" length="737881" type="image/png" />
+<media:content xmlns:media="http://search.yahoo.com/mrss/" url="https://images.siliconangle.com/blogs.dir/1/files/2026/10/ServiceNow.png" medium="image" type="image/png">
+  <media:copyright>SiliconANGLE</media:copyright>
+  <media:title></media:title>
+  <media:description type="html"><![CDATA[]]></media:description>
+</media:content>
+<media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://images.siliconangle.com/blogs.dir/1/files/2026/10/ServiceNow.png" />
+	</item><item>
+		<title>Three insights you may have missed from theCUBE’s coverage of Okta’s Oktane event</title>
+		<link>https://siliconangle.com/2026/10/23/ai-agent-governance-takes-shape-oktas-oktane-event-oktane/</link>
+		
+		<dc:creator><![CDATA[Victoria Gayton]]></dc:creator>
+		<pubDate>Sat, 24 Oct 2026 03:52:19 +0000</pubDate>
+				<category><![CDATA[Cube Event Coverage]]></category>
+		<category><![CDATA[NEWS]]></category>
+		<category><![CDATA[Security]]></category>
+		<category><![CDATA[#ServiceNow]]></category>
+		<category><![CDATA[#theCube]]></category>
+		<category><![CDATA[1Password]]></category>
+		<category><![CDATA[Agent Gateway]]></category>
+		<category><![CDATA[agentic AI]]></category>
+		<category><![CDATA[AI agent governance]]></category>
+		<category><![CDATA[AI agents]]></category>
+		<category><![CDATA[AI security]]></category>
+		<category><![CDATA[Auth0]]></category>
+		<category><![CDATA[Bhakti Pitre]]></category>
+		<category><![CDATA[Blueprint Alliance]]></category>
+		<category><![CDATA[Charlotte Wylie]]></category>
+		<category><![CDATA[Credential Broker]]></category>
+		<category><![CDATA[DEX]]></category>
+		<category><![CDATA[identity security]]></category>
+		<category><![CDATA[Jenna Cline]]></category>
+		<category><![CDATA[Kevin Scott]]></category>
+		<category><![CDATA[Krista Case]]></category>
+		<category><![CDATA[nancy wang]]></category>
+		<category><![CDATA[okta]]></category>
+		<category><![CDATA[Oktane]]></category>
+		<category><![CDATA[Oktane 2026]]></category>
+		<category><![CDATA[OneVU]]></category>
+		<category><![CDATA[PGA of America]]></category>
+		<category><![CDATA[Rebecca Knight]]></category>
+		<category><![CDATA[Ric Smith]]></category>
+		<category><![CDATA[Shane Callahan]]></category>
+		<category><![CDATA[Vanderbilt University]]></category>
+		<category><![CDATA[video exclusive]]></category>
+		<guid isPermaLink="false">https://siliconangle.com/?p=851489</guid>
+
+					<description><![CDATA[<p>AI agent governance is moving identity security into the flow of work. As agents call tools, delegate tasks and act across applications, enterprises need controls that follow those actions beyond an initial login. The challenge is making those controls work across systems while preserving the business processes agents support. The limits of individual security platforms [&#8230;]</p>
+<p>The post <a href="https://siliconangle.com/2026/10/23/ai-agent-governance-takes-shape-oktas-oktane-event-oktane/">Three insights you may have missed from theCUBE’s coverage of Okta’s Oktane event</a> appeared first on <a href="https://siliconangle.com">SiliconANGLE</a>.</p>
+]]></description>
+		
+		
+		
+		<category domain="http://rss.financialcontent.com/stocksymbol">This field is for premium subscribers only.:OKTA</category>
+<category domain="http://rss.financialcontent.com/stocksymbol">NYSE:NOW</category>
+<enclosure url="https://images.siliconangle.com/blogs.dir/1/files/2026/10/Charlotte-Wylie-scaled.jpg" length="324513" type="image/jpeg" />
+<media:content xmlns:media="http://search.yahoo.com/mrss/" url="https://images.siliconangle.com/blogs.dir/1/files/2026/10/Charlotte-Wylie-scaled.jpg" medium="image" type="image/jpeg">
+  <media:copyright>SiliconANGLE</media:copyright>
+  <media:title></media:title>
+  <media:description type="html"><![CDATA[]]></media:description>
+</media:content>
+<media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://images.siliconangle.com/blogs.dir/1/files/2026/10/Charlotte-Wylie-scaled.jpg" />
+	</item>
+	</channel>
+</rss>
