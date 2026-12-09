@@ -11,6 +11,7 @@ import pytest
 
 from tests.test_socle import Serveur
 from veille.collecteurs import collecteur_pour
+from veille.collecteurs.adaptateurs import mcp_registry, skills_sh
 from veille.collecteurs.rss import _date_utc
 from veille.collecteurs.erreurs import ErreurCollecte
 from veille.http import UA_NAVIGATEUR, ClientVeille
@@ -152,6 +153,7 @@ def test_hn_ignore_les_elements_non_conformes_et_normalise_date_texte_et_url():
 
 def test_mcp_pagination_et_plafond():
     source = next(s for s in charger_sources(RACINE / "sources.yaml") if s.id == "mcp-registry")
+    source = source.model_copy(update={"parametres": {**source.parametres, "pause_s": 0}})
     page_1 = json.loads((FIXTURES / "mcp-registry.json").read_text())
     page_2 = {**page_1, "metadata": {"count": len(page_1["servers"])}}
     serveur = Serveur({source.url: [httpx.Response(200, json=page_1), httpx.Response(200, json=page_2)]})
@@ -170,8 +172,51 @@ def test_mcp_pagination_et_plafond():
     assert client_limite.derniere_remarque == "plafond de 1 page atteint"
 
 
+def test_mcp_parcourt_plus_de_cinq_pages_jusqu_a_absence_de_curseur():
+    source = next(s for s in charger_sources(RACINE / "sources.yaml") if s.id == "mcp-registry")
+    source = source.model_copy(update={
+        "parametres": {**source.parametres, "pause_s": 0},
+    })
+    pages = [
+        {
+            "servers": [{"server": {"name": f"org/serveur-{numero}"}}],
+            "metadata": {"nextCursor": f"curseur-{numero + 1}"} if numero < 7 else {},
+        }
+        for numero in range(1, 8)
+    ]
+    serveur = Serveur({source.url: [httpx.Response(200, json=page) for page in pages]})
+    client = ClientVeille(transport=httpx.MockTransport(serveur), attente_s=0)
+
+    articles = collecteur_pour(source)(source, client, MAINTENANT)
+
+    assert [article.titre for article in articles] == [f"org/serveur-{n}" for n in range(1, 8)]
+    assert len([r for r in serveur.requetes if r.url.path == "/v0/servers"]) == 7
+    assert client.derniere_remarque is None
+
+
+def test_mcp_pause_seulement_entre_les_pages(monkeypatch):
+    source = next(s for s in charger_sources(RACINE / "sources.yaml") if s.id == "mcp-registry")
+    source = source.model_copy(update={
+        "parametres": {**source.parametres, "max_pages": 10, "pause_s": 0.25},
+    })
+    pages = [
+        {"servers": [], "metadata": {"nextCursor": "deux"}},
+        {"servers": [], "metadata": {"nextCursor": "trois"}},
+        {"servers": [], "metadata": {}},
+    ]
+    serveur = Serveur({source.url: [httpx.Response(200, json=page) for page in pages]})
+    client = ClientVeille(transport=httpx.MockTransport(serveur), attente_s=0)
+    pauses: list[float] = []
+    monkeypatch.setattr(mcp_registry.time, "sleep", pauses.append)
+
+    collecteur_pour(source)(source, client, MAINTENANT)
+
+    assert pauses == [0.25, 0.25]
+
+
 def test_mcp_ignore_les_elements_non_conformes_et_filtre_les_url_non_http():
     source = next(s for s in charger_sources(RACINE / "sources.yaml") if s.id == "mcp-registry")
+    source = source.model_copy(update={"parametres": {**source.parametres, "pause_s": 0}})
     contenu = {"servers": [
         None,
         [],
@@ -193,6 +238,7 @@ def test_mcp_ignore_les_elements_non_conformes_et_filtre_les_url_non_http():
 
 def test_mcp_une_url_par_nom_et_une_seule_version_par_collecte():
     source = next(s for s in charger_sources(RACINE / "sources.yaml") if s.id == "mcp-registry")
+    source = source.model_copy(update={"parametres": {**source.parametres, "pause_s": 0}})
     contenu = {"servers": [
         {"server": {"name": "org/serveur", "version": "1.0.0",
                     "repository": {"url": "https://github.com/org/depot"},
@@ -206,23 +252,35 @@ def test_mcp_une_url_par_nom_et_une_seule_version_par_collecte():
          "_meta": {"io.modelcontextprotocol.registry/official": {
              "updatedAt": "2026-12-09T10:00:00Z", "isLatest": True,
          }}},
+        {"server": {"name": "org/sans-latest", "version": "1.0.0"},
+         "_meta": {"io.modelcontextprotocol.registry/official": {
+             "updatedAt": "2026-12-08T10:00:00Z",
+         }}},
+        {"server": {"name": "org/sans-latest", "version": "1.1.0"},
+         "_meta": {"io.modelcontextprotocol.registry/official": {
+             "updatedAt": "2026-12-09T11:00:00Z",
+         }}},
     ], "metadata": {}}
     client, _ = _client(source, json.dumps(contenu).encode())
 
     articles = collecteur_pour(source)(source, client, MAINTENANT)
 
-    assert len(articles) == 1
+    assert len(articles) == 2
     assert articles[0].url == "https://registry.modelcontextprotocol.io/v0/servers/org%2Fserveur"
     assert articles[0].extra == {
         "version": "2.0.0",
         "depot": "https://github.com/org/depot",
         "site": "https://org.test",
     }
+    assert articles[1].titre == "org/sans-latest"
+    assert articles[1].extra["version"] == "1.1.0"
 
 
 def test_mcp_curseur_deja_vu_arrete_immediatement():
     source = next(s for s in charger_sources(RACINE / "sources.yaml") if s.id == "mcp-registry")
-    source = source.model_copy(update={"parametres": {**source.parametres, "max_pages": 5}})
+    source = source.model_copy(update={"parametres": {
+        **source.parametres, "max_pages": 5, "pause_s": 0,
+    }})
     page = {"servers": [], "metadata": {"nextCursor": "curseur-repete"}}
     serveur = Serveur({source.url: httpx.Response(200, json=page)})
     client = ClientVeille(transport=httpx.MockTransport(serveur), attente_s=0)
@@ -270,6 +328,36 @@ def _verifier_collecteur_atypique(identifiant: str, fichier: str) -> None:
 
 def test_skills_sh():
     _verifier_collecteur_atypique("skills-sh", "skills-sh.html")
+
+
+def test_skills_sh_garde_le_clone_le_plus_installe_et_respecte_le_seuil():
+    source = next(s for s in charger_sources(RACINE / "sources.yaml") if s.id == "skills-sh")
+    source = source.model_copy(update={"parametres": {**source.parametres, "installs_min": 100_000}})
+    contenu = r'''<script>
+      {\"source\":\"clone-faible/depot\",\"skillId\":\"skill-commun\",\"name\":\"Nom faible\",\"installs\":120000}
+      {\"source\":\"clone-fort/depot\",\"skillId\":\"skill-commun\",\"name\":\"Nom fort\",\"installs\":350000}
+      {\"source\":\"org/depot\",\"skillId\":\"sous-seuil\",\"name\":\"Sous seuil\",\"installs\":99999}
+    </script>'''.encode()
+    client, _ = _client(source, contenu)
+
+    articles = collecteur_pour(source)(source, client, MAINTENANT)
+
+    assert [(article.titre, article.extra["installations"]) for article in articles] == [
+        ("Nom fort", 350_000),
+    ]
+    assert articles[0].url == "https://skills.sh/clone-fort/depot/skill-commun"
+
+
+def test_skills_sh_fixture_reelle_passe_de_600_a_431_entrees():
+    source = next(s for s in charger_sources(RACINE / "sources.yaml") if s.id == "skills-sh")
+    html = (FIXTURES / "skills-sh.html").read_text()
+
+    avant = skills_sh._depuis_donnees_embarquees(source, html)
+    client, _ = _client(source, html.encode())
+    apres = collecteur_pour(source)(source, client, MAINTENANT)
+
+    assert len(avant) == 600
+    assert len(apres) == 431
 
 
 def test_skills_sh_repli_dom_tolere_href_absent_et_reste_sur_le_meme_hote():

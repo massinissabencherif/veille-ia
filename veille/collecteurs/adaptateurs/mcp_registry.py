@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from datetime import datetime, timedelta, timezone
 from urllib.parse import quote
 
@@ -38,8 +39,9 @@ def collecter(source: Source, client: ClientVeille, maintenant: datetime) -> lis
     curseurs_vus: set[str] = set()
     articles_par_nom: dict[str, tuple[Article, tuple[bool, datetime, str]]] = {}
     max_pages = max(0, int(configuration.get("max_pages", 5)))
+    pause_s = max(0.0, float(configuration.get("pause_s", 0)))
 
-    for _ in range(max_pages):
+    for numero_page in range(max_pages):
         parametres = {"limit": configuration.get("limit", 100), "updated_since": depuis_utc}
         if curseur:
             if curseur in curseurs_vus:
@@ -104,6 +106,8 @@ def collecter(source: Source, client: ClientVeille, maintenant: datetime) -> lis
             break
         if curseur in curseurs_vus:
             break
+        if pause_s and numero_page + 1 < max_pages:
+            time.sleep(pause_s)
     else:
         if curseur:
             suffixe = "page" if max_pages == 1 else "pages"
