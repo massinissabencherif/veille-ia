@@ -11,10 +11,14 @@ from veille.http import ClientVeille
 from veille.modeles import Article, Source
 
 
-def _premiere_date(meta: object, serveur: dict) -> datetime | None:
+def _meta_officielle(meta: object) -> dict:
     meta = meta if isinstance(meta, dict) else {}
     officiel = meta.get("io.modelcontextprotocol.registry/official")
-    officiel = officiel if isinstance(officiel, dict) else {}
+    return officiel if isinstance(officiel, dict) else {}
+
+
+def _premiere_date(meta: object, serveur: dict) -> datetime | None:
+    officiel = _meta_officielle(meta)
     for valeur in (
         officiel.get("updatedAt"), officiel.get("publishedAt"),
         serveur.get("updatedAt"), serveur.get("publishedAt"),
@@ -32,7 +36,7 @@ def collecter(source: Source, client: ClientVeille, maintenant: datetime) -> lis
     depuis_utc = depuis.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
     curseur: str | None = None
     curseurs_vus: set[str] = set()
-    articles: list[Article] = []
+    articles_par_nom: dict[str, tuple[Article, tuple[bool, datetime, str]]] = {}
     max_pages = max(0, int(configuration.get("max_pages", 5)))
 
     for _ in range(max_pages):
@@ -64,17 +68,30 @@ def collecter(source: Source, client: ClientVeille, maintenant: datetime) -> lis
                 continue
             depot = serveur.get("repository")
             depot = depot if isinstance(depot, dict) else {}
-            url = url_http(source.url, depot.get("url")) or url_http(source.url, serveur.get("websiteUrl"))
-            if not url:
-                url = f"https://registry.modelcontextprotocol.io/v0/servers/{quote(nom, safe='')}"
-            articles.append(Article(
+            depot_url = url_http(source.url, depot.get("url"))
+            site_url = url_http(source.url, serveur.get("websiteUrl"))
+            date = _premiere_date(entree.get("_meta", {}), serveur)
+            article = Article(
                 source_id=source.id,
                 titre=nom,
-                url=url,
-                date=_premiere_date(entree.get("_meta", {}), serveur),
+                url=f"https://registry.modelcontextprotocol.io/v0/servers/{quote(nom, safe='')}",
+                date=date,
                 resume=texte_sans_html(serveur.get("description")),
-                extra={"version": serveur.get("version")},
-            ))
+                extra={
+                    "version": serveur.get("version"),
+                    "depot": depot_url,
+                    "site": site_url,
+                },
+            )
+            officiel = _meta_officielle(entree.get("_meta", {}))
+            cle_version = (
+                officiel.get("isLatest") is True,
+                date or datetime.min.replace(tzinfo=timezone.utc),
+                str(serveur.get("version") or ""),
+            )
+            precedent = articles_par_nom.get(nom)
+            if precedent is None or cle_version > precedent[1]:
+                articles_par_nom[nom] = (article, cle_version)
 
         metadata = donnees.get("metadata") or {}
         if not isinstance(metadata, dict):
@@ -91,4 +108,4 @@ def collecter(source: Source, client: ClientVeille, maintenant: datetime) -> lis
         if curseur:
             suffixe = "page" if max_pages == 1 else "pages"
             client.derniere_remarque = f"plafond de {max_pages} {suffixe} atteint"
-    return articles
+    return [article for article, _cle in articles_par_nom.values()]

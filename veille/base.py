@@ -26,17 +26,17 @@ class BilanCollecte:
     deja_vus: int
 
 
-_SCHEMA = """
-CREATE TABLE IF NOT EXISTS collectes (
+_INSTRUCTIONS_SCHEMA = (
+    """CREATE TABLE IF NOT EXISTS collectes (
     id INTEGER PRIMARY KEY,
     jour TEXT NOT NULL,
     debut TEXT NOT NULL,
     fin TEXT NOT NULL,
     nombre_sources_ok INTEGER NOT NULL,
     nombre_nouveaux INTEGER NOT NULL
-);
-
-CREATE TABLE IF NOT EXISTS articles (
+)
+""",
+    """CREATE TABLE IF NOT EXISTS articles (
     id INTEGER PRIMARY KEY,
     url_normalisee TEXT NOT NULL UNIQUE,
     titre TEXT NOT NULL,
@@ -47,27 +47,28 @@ CREATE TABLE IF NOT EXISTS articles (
     premiere_vue TEXT NOT NULL,
     derniere_vue TEXT NOT NULL,
     extra TEXT NOT NULL
-);
-
-CREATE TABLE IF NOT EXISTS apparitions (
+)
+""",
+    """CREATE TABLE IF NOT EXISTS apparitions (
     article_id INTEGER NOT NULL REFERENCES articles(id) ON DELETE CASCADE,
     source_id TEXT NOT NULL,
     collecte_id INTEGER NOT NULL REFERENCES collectes(id) ON DELETE CASCADE,
     PRIMARY KEY (article_id, source_id, collecte_id)
-);
-
-CREATE INDEX IF NOT EXISTS idx_articles_source_origine ON articles(source_origine);
-CREATE INDEX IF NOT EXISTS idx_apparitions_collecte ON apparitions(collecte_id);
-"""
+)
+""",
+    "CREATE INDEX IF NOT EXISTS idx_articles_source_origine ON articles(source_origine)",
+    "CREATE INDEX IF NOT EXISTS idx_apparitions_collecte ON apparitions(collecte_id)",
+)
 
 
 def ouvrir_base(chemin: Path) -> sqlite3.Connection:
     """Ouvre une base, crée son dossier et initialise le schéma courant."""
     chemin = Path(chemin)
     chemin.parent.mkdir(parents=True, exist_ok=True)
-    base = sqlite3.connect(chemin)
+    base = sqlite3.connect(chemin, timeout=30.0)
     base.row_factory = sqlite3.Row
     base.execute("PRAGMA foreign_keys = ON")
+    base.execute("PRAGMA busy_timeout = 30000")
 
     version = base.execute("PRAGMA user_version").fetchone()[0]
     if version not in (0, VERSION_SCHEMA):
@@ -77,19 +78,65 @@ def ouvrir_base(chemin: Path) -> sqlite3.Connection:
             f"(attendue : {VERSION_SCHEMA})"
         )
 
-    try:
-        with base:
-            base.executescript(_SCHEMA)
-            if version == 0:
-                base.execute(f"PRAGMA user_version = {VERSION_SCHEMA}")
-    except Exception:
-        base.close()
-        raise
+    if version == 0:
+        try:
+            base.execute("BEGIN IMMEDIATE")
+            for instruction in _INSTRUCTIONS_SCHEMA:
+                base.execute(instruction)
+            base.execute(f"PRAGMA user_version = {VERSION_SCHEMA}")
+            base.commit()
+        except Exception:
+            base.rollback()
+            base.close()
+            raise
     return base
 
 
 def _est_nouveaute(article: Article, maintenant: datetime, fenetre: timedelta) -> bool:
     return article.date is None or maintenant - article.date <= fenetre
+
+
+def _traiter_date_suspecte(article: Article, maintenant: datetime) -> Article:
+    """Assimile à une date absente toute date située à plus de 24 h dans le futur."""
+    if article.date is None or article.date <= maintenant + timedelta(days=1):
+        return article
+    extra = dict(article.extra)
+    extra["date_suspecte"] = article.date.isoformat()
+    return article.model_copy(update={"date": None, "extra": extra})
+
+
+def _cle_article(article: Article) -> tuple[str, str, str, str, str]:
+    """Départage de façon stable les occurrences équivalentes."""
+    return (
+        article.source_id,
+        article.url,
+        article.titre,
+        article.resume or "",
+        json.dumps(article.extra, ensure_ascii=False, sort_keys=True, default=str),
+    )
+
+
+def _representant(occurrences: list[Article]) -> Article:
+    """Retient l'occurrence datée la plus ancienne, indépendamment de l'ordre."""
+    dates = [article.date for article in occurrences if article.date is not None]
+    date_publication = min(dates) if dates else None
+    candidats = (
+        [article for article in occurrences if article.date == date_publication]
+        if date_publication is not None
+        else occurrences
+    )
+    representant = min(candidats, key=_cle_article)
+    dates_suspectes = sorted({
+        str(article.extra["date_suspecte"])
+        for article in occurrences
+        if "date_suspecte" in article.extra
+    })
+    extra = dict(representant.extra)
+    if dates_suspectes:
+        extra["date_suspecte"] = (
+            dates_suspectes[0] if len(dates_suspectes) == 1 else dates_suspectes
+        )
+    return representant.model_copy(update={"date": date_publication, "extra": extra})
 
 
 def enregistrer_collecte(
@@ -99,14 +146,20 @@ def enregistrer_collecte(
     maintenant: datetime,
     jour: date,
     fenetre_nouveaute: timedelta = timedelta(days=7),
+    fin: datetime | None = None,
 ) -> BilanCollecte:
     """Enregistre une collecte en une transaction et calcule ses nouveautés."""
     nouveaux: list[Article] = []
     nouveaux_par_source = {resultat.source_id: 0 for resultat in resultats}
-    urls_inserees: set[str] = set()
-    urls_nouvelles: set[str] = set()
     urls_deja_vues: set[str] = set()
     instant = maintenant.isoformat()
+    instant_fin = (fin or maintenant).isoformat()
+    groupes: dict[str, list[Article]] = {}
+    for article in articles:
+        url_normalisee = normaliser_url(article.url)
+        groupes.setdefault(url_normalisee, []).append(
+            _traiter_date_suspecte(article, maintenant)
+        )
 
     with base:
         curseur = base.execute(
@@ -118,14 +171,14 @@ def enregistrer_collecte(
             (
                 jour.isoformat(),
                 instant,
-                instant,
+                instant_fin,
                 sum(resultat.statut == "OK" for resultat in resultats),
             ),
         )
         collecte_id = int(curseur.lastrowid)
 
-        for article in articles:
-            url_normalisee = normaliser_url(article.url)
+        for url_normalisee, occurrences in groupes.items():
+            article = _representant(occurrences)
             ligne = base.execute(
                 "SELECT id FROM articles WHERE url_normalisee = ?",
                 (url_normalisee,),
@@ -152,9 +205,8 @@ def enregistrer_collecte(
                     ),
                 )
                 article_id = int(curseur.lastrowid)
-                urls_inserees.add(url_normalisee)
-                if _est_nouveaute(article, maintenant, fenetre_nouveaute):
-                    urls_nouvelles.add(url_normalisee)
+                est_nouvelle = _est_nouveaute(article, maintenant, fenetre_nouveaute)
+                if est_nouvelle:
                     nouveaux.append(article)
             else:
                 article_id = int(ligne["id"])
@@ -162,19 +214,20 @@ def enregistrer_collecte(
                     "UPDATE articles SET derniere_vue = ? WHERE id = ?",
                     (instant, article_id),
                 )
-                if url_normalisee not in urls_inserees:
-                    urls_deja_vues.add(url_normalisee)
+                urls_deja_vues.add(url_normalisee)
+                est_nouvelle = False
 
-            apparition = base.execute(
-                """
-                INSERT OR IGNORE INTO apparitions (article_id, source_id, collecte_id)
-                VALUES (?, ?, ?)
-                """,
-                (article_id, article.source_id, collecte_id),
-            )
-            if apparition.rowcount and url_normalisee in urls_nouvelles:
-                nouveaux_par_source.setdefault(article.source_id, 0)
-                nouveaux_par_source[article.source_id] += 1
+            for source_id in dict.fromkeys(item.source_id for item in occurrences):
+                apparition = base.execute(
+                    """
+                    INSERT OR IGNORE INTO apparitions (article_id, source_id, collecte_id)
+                    VALUES (?, ?, ?)
+                    """,
+                    (article_id, source_id, collecte_id),
+                )
+                if apparition.rowcount and est_nouvelle:
+                    nouveaux_par_source.setdefault(source_id, 0)
+                    nouveaux_par_source[source_id] += 1
 
         base.execute(
             "UPDATE collectes SET nombre_nouveaux = ? WHERE id = ?",

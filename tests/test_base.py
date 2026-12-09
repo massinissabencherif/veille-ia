@@ -51,6 +51,31 @@ def test_ouvrir_base_cree_le_schema_et_le_reouvre_sans_perte(tmp_path: Path):
     base.close()
 
 
+def test_ouvrir_base_configure_un_delai_d_attente_de_30_secondes(tmp_path: Path):
+    base = ouvrir_base(tmp_path / "veille.sqlite3")
+    assert base.execute("PRAGMA busy_timeout").fetchone()[0] == 30_000
+    base.close()
+
+
+def test_creation_du_schema_est_atomique(monkeypatch, tmp_path: Path):
+    chemin = tmp_path / "veille.sqlite3"
+    instructions = stockage._INSTRUCTIONS_SCHEMA
+    monkeypatch.setattr(
+        stockage,
+        "_INSTRUCTIONS_SCHEMA",
+        (instructions[0], "CREATE TABLE syntaxe_invalide ("),
+    )
+
+    with pytest.raises(stockage.sqlite3.OperationalError):
+        ouvrir_base(chemin)
+
+    base = stockage.sqlite3.connect(chemin)
+    tables = base.execute("SELECT name FROM sqlite_master WHERE type = 'table'").fetchall()
+    assert tables == []
+    assert base.execute("PRAGMA user_version").fetchone()[0] == 0
+    base.close()
+
+
 def test_article_revu_met_a_jour_derniere_vue_sans_ecraser_l_original(tmp_path: Path):
     base = ouvrir_base(tmp_path / "veille.sqlite3")
     premier = _article("https://www.exemple.test/article?utm_source=x")
@@ -112,6 +137,91 @@ def test_nouveautes_respectent_la_date_et_la_premiere_vue(tmp_path: Path):
     assert base.execute("SELECT COUNT(*) FROM articles").fetchone()[0] == 3
     assert second.nouveaux == []
     assert second.deja_vus == 3
+
+
+def test_fenetre_inclut_exactement_sept_jours_et_exclut_une_seconde_de_plus(tmp_path: Path):
+    base = ouvrir_base(tmp_path / "veille.sqlite3")
+    articles = [
+        _article("https://exemple.test/limite", date_publication=MAINTENANT - timedelta(days=7)),
+        _article(
+            "https://exemple.test/hors-limite",
+            date_publication=MAINTENANT - timedelta(days=7, seconds=1),
+        ),
+    ]
+
+    bilan = enregistrer_collecte(base, articles, [_resultat()], MAINTENANT, JOUR)
+
+    assert [article.url for article in bilan.nouveaux] == ["https://exemple.test/limite"]
+
+
+def test_date_future_de_plus_d_un_jour_est_absente_et_signalee(tmp_path: Path):
+    base = ouvrir_base(tmp_path / "veille.sqlite3")
+    date_suspecte = MAINTENANT + timedelta(days=1, seconds=1)
+    date_toleree = MAINTENANT + timedelta(days=1)
+
+    bilan = enregistrer_collecte(
+        base,
+        [
+            _article(date_publication=date_suspecte),
+            _article("https://exemple.test/toleree", date_publication=date_toleree),
+        ],
+        [_resultat()],
+        MAINTENANT,
+        JOUR,
+    )
+
+    assert len(bilan.nouveaux) == 2
+    assert bilan.nouveaux[0].date is None
+    assert bilan.nouveaux[0].extra["date_suspecte"] == date_suspecte.isoformat()
+    assert bilan.nouveaux[1].date == date_toleree
+    ligne = base.execute(
+        "SELECT date_publication, extra FROM articles WHERE url = ?",
+        ("https://exemple.test/article",),
+    ).fetchone()
+    assert ligne["date_publication"] is None
+    assert '"date_suspecte"' in ligne["extra"]
+
+
+@pytest.mark.parametrize("inverser", [False, True])
+def test_doublon_multisource_retient_la_date_la_plus_ancienne_independamment_de_l_ordre(
+    tmp_path: Path,
+    inverser: bool,
+):
+    base = ouvrir_base(tmp_path / f"veille-{inverser}.sqlite3")
+    ancien = _article(
+        "https://exemple.test/partage",
+        source_id="blog",
+        date_publication=MAINTENANT - timedelta(days=8),
+    )
+    recent = _article(
+        "https://www.exemple.test/partage?utm_source=hn",
+        source_id="hn",
+        date_publication=MAINTENANT - timedelta(hours=1),
+    )
+    articles = [recent, ancien] if inverser else [ancien, recent]
+
+    bilan = enregistrer_collecte(
+        base,
+        articles,
+        [_resultat("blog"), _resultat("hn")],
+        MAINTENANT,
+        JOUR,
+    )
+
+    assert bilan.nouveaux == []
+    ligne = base.execute("SELECT date_publication FROM articles").fetchone()
+    assert ligne["date_publication"] == ancien.date.isoformat()
+
+
+def test_collecte_enregistre_l_heure_de_fin_reelle(tmp_path: Path):
+    base = ouvrir_base(tmp_path / "veille.sqlite3")
+    fin = MAINTENANT + timedelta(minutes=3)
+
+    enregistrer_collecte(base, [], [_resultat()], MAINTENANT, JOUR, fin=fin)
+
+    ligne = base.execute("SELECT debut, fin FROM collectes").fetchone()
+    assert ligne["debut"] == MAINTENANT.isoformat()
+    assert ligne["fin"] == fin.isoformat()
 
 
 def test_exception_annule_toute_la_collecte(monkeypatch, tmp_path: Path):

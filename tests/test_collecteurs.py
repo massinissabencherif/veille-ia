@@ -158,7 +158,8 @@ def test_mcp_pagination_et_plafond():
     client = ClientVeille(transport=httpx.MockTransport(serveur), attente_s=0)
     articles = collecteur_pour(source)(source, client, MAINTENANT)
     appels = [r for r in serveur.requetes if r.url.path == "/v0/servers"]
-    assert len(articles) == 2 * len(page_1["servers"])
+    noms_distincts = {entree["server"]["name"] for entree in page_1["servers"]}
+    assert len(articles) == len(noms_distincts)
     assert len(appels) == 2 and "updated_since" in appels[0].url.params
     assert appels[1].url.params["cursor"] == page_1["metadata"]["nextCursor"]
 
@@ -185,8 +186,38 @@ def test_mcp_ignore_les_elements_non_conformes_et_filtre_les_url_non_http():
     articles = collecteur_pour(source)(source, client, MAINTENANT)
     assert [article.titre for article in articles] == ["serveur", "avec-date"]
     assert articles[0].url.endswith("/serveur") and articles[0].resume is None and articles[0].date is None
-    assert articles[1].url == "https://a.test/depot"
+    assert articles[1].url.endswith("/avec-date")
+    assert articles[1].extra["depot"] == "https://a.test/depot"
     assert articles[1].date == datetime(2026, 12, 9, 10, 30, tzinfo=timezone.utc)
+
+
+def test_mcp_une_url_par_nom_et_une_seule_version_par_collecte():
+    source = next(s for s in charger_sources(RACINE / "sources.yaml") if s.id == "mcp-registry")
+    contenu = {"servers": [
+        {"server": {"name": "org/serveur", "version": "1.0.0",
+                    "repository": {"url": "https://github.com/org/depot"},
+                    "websiteUrl": "https://org.test"},
+         "_meta": {"io.modelcontextprotocol.registry/official": {
+             "updatedAt": "2026-12-08T10:00:00Z", "isLatest": False,
+         }}},
+        {"server": {"name": "org/serveur", "version": "2.0.0",
+                    "repository": {"url": "https://github.com/org/depot"},
+                    "websiteUrl": "https://org.test"},
+         "_meta": {"io.modelcontextprotocol.registry/official": {
+             "updatedAt": "2026-12-09T10:00:00Z", "isLatest": True,
+         }}},
+    ], "metadata": {}}
+    client, _ = _client(source, json.dumps(contenu).encode())
+
+    articles = collecteur_pour(source)(source, client, MAINTENANT)
+
+    assert len(articles) == 1
+    assert articles[0].url == "https://registry.modelcontextprotocol.io/v0/servers/org%2Fserveur"
+    assert articles[0].extra == {
+        "version": "2.0.0",
+        "depot": "https://github.com/org/depot",
+        "site": "https://org.test",
+    }
 
 
 def test_mcp_curseur_deja_vu_arrete_immediatement():

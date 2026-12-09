@@ -15,6 +15,10 @@ def _cellule(valeur: object | None) -> str:
     return str(valeur).replace("|", "\\|").replace("\n", " ")
 
 
+def _accord(nombre: int, singulier: str, pluriel: str) -> str:
+    return pluriel if nombre > 1 else singulier
+
+
 def rapport_markdown(
     resultats: list[ResultatSource],
     sources: list[Source],
@@ -27,8 +31,8 @@ def rapport_markdown(
     par_id = {source.id: source for source in sources}
     nouveaux_par_source = nouveaux_par_source or {}
     nombre_ok = sum(resultat.statut == "OK" for resultat in resultats)
-    libelle_nouveaute = "nouveauté" if nombre_nouveaux == 1 else "nouveautés"
-    libelle_vue = "déjà vue" if deja_vus == 1 else "déjà vues"
+    libelle_nouveaute = _accord(nombre_nouveaux, "nouveauté", "nouveautés")
+    libelle_vue = _accord(deja_vus, "déjà vue", "déjà vues")
     lignes = [
         f"# Rapport de collecte — {date.isoformat()}",
         "",

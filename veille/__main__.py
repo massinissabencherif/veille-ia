@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -33,36 +34,55 @@ def _afficher_statistiques(chemin: Path) -> None:
     finally:
         base.close()
 
-    print(f"{bilan['nombre_articles']} articles")
+    nombre_articles = bilan["nombre_articles"]
+    print(f"{nombre_articles} {_accord(nombre_articles, 'article', 'articles')}")
     for source_id, nombre in bilan["articles_par_source"].items():
         print(f"- {source_id} : {nombre}")
-    print(f"{bilan['nombre_collectes']} collectes")
+    nombre_collectes = bilan["nombre_collectes"]
+    print(f"{nombre_collectes} {_accord(nombre_collectes, 'collecte', 'collectes')}")
     derniere = bilan["derniere_collecte"]
     if derniere is None:
         print("Dernière collecte : aucune")
     else:
         print(
             f"Dernière collecte : {derniere['jour']} — "
-            f"{derniere['nombre_sources_ok']} sources OK, "
-            f"{derniere['nombre_nouveaux']} nouveautés"
+            f"{derniere['nombre_sources_ok']} "
+            f"{_accord(derniere['nombre_sources_ok'], 'source', 'sources')} OK, "
+            f"{derniere['nombre_nouveaux']} "
+            f"{_accord(derniere['nombre_nouveaux'], 'nouveauté', 'nouveautés')}"
         )
+
+
+def _accord(nombre: int, singulier: str, pluriel: str) -> str:
+    return pluriel if nombre > 1 else singulier
 
 
 def main(argv: list[str] | None = None) -> int:
     """Exécute la commande et renvoie son code de sortie."""
     arguments = _analyseur().parse_args(argv)
     if arguments.commande == "stats":
+        if not arguments.base.is_file():
+            print(f"Erreur : base SQLite introuvable : {arguments.base}", file=sys.stderr)
+            return 2
         _afficher_statistiques(arguments.base)
         return 0
 
     sources = charger_sources(arguments.sources)
     maintenant = datetime.now(timezone.utc)
-    jour = datetime.now().astimezone().date()
+    jour = maintenant.astimezone().date()
     with ClientVeille() as client:
         articles, resultats = collecter_tout(sources, client, maintenant, seulement=arguments.source)
+    fin = datetime.now(timezone.utc)
     base = ouvrir_base(arguments.base)
     try:
-        bilan = enregistrer_collecte(base, articles, resultats, maintenant, jour)
+        bilan = enregistrer_collecte(
+            base,
+            articles,
+            resultats,
+            maintenant,
+            jour,
+            fin=fin,
+        )
     finally:
         base.close()
     rapport = rapport_markdown(
@@ -84,7 +104,10 @@ def main(argv: list[str] | None = None) -> int:
     )
     nombre_ok = sum(resultat.statut == "OK" for resultat in resultats)
     print(sous_dossier / "rapport.md")
-    print(f"{nombre_ok} / {len(resultats)} sources OK")
+    print(
+        f"{nombre_ok} / {len(resultats)} "
+        f"{_accord(len(resultats), 'source', 'sources')} OK"
+    )
     return int(bool(resultats) and all(resultat.statut == "KO" for resultat in resultats))
 
 

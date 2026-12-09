@@ -19,14 +19,21 @@ from veille.urls import normaliser_url
         ),
         (
             "https://exemple.com/article?fbclid=x&gclid=y&ref=accueil&lang=fr",
-            "https://exemple.com/article?lang=fr",
+            "https://exemple.com/article?lang=fr&ref=accueil",
+        ),
+        (
+            "https://exemple.com/article?ref_src=lettre&ref=branche",
+            "https://exemple.com/article?ref=branche",
         ),
         ("https://news.ycombinator.com/item?id=123", "https://news.ycombinator.com/item?id=123"),
         ("https://exemple.com/Chemin/", "https://exemple.com/Chemin"),
         ("https://blog.exemple.com/article", "https://blog.exemple.com/article"),
         ("https://exemple.com/article?z=&a=deux%20mots", "https://exemple.com/article?a=deux+mots&z="),
+        ("https://exemple.com/%7eprofil/%2farchive", "https://exemple.com/~profil/%2Farchive"),
+        ("https://münchen.de/café", "https://xn--mnchen-3ya.de/caf%C3%A9"),
+        ("https://xn--mnchen-3ya.de/caf%C3%a9", "https://xn--mnchen-3ya.de/caf%C3%A9"),
     ],
 )
-def test_normaliser_url(url: str, attendu: str):
+def test_normaliser_url_decode_non_reserve_encode_unicode_et_conserve_ref(url: str, attendu: str):
     assert normaliser_url(url) == attendu
 

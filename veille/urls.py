@@ -2,17 +2,34 @@
 
 from __future__ import annotations
 
-from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+import re
+from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
 
 
 PARAMETRES_SUIVI: frozenset[str] = frozenset(
-    {"utm_*", "fbclid", "gclid", "mc_cid", "mc_eid", "ref", "ref_src"}
+    {"utm_*", "fbclid", "gclid", "mc_cid", "mc_eid", "ref_src"}
 )
+_NON_RESERVES = frozenset(
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~"
+)
+_OCTET_ENCODE = re.compile(r"%([0-9A-Fa-f]{2})")
 
 
 def _est_parametre_suivi(nom: str) -> bool:
     nom_minuscule = nom.lower()
     return nom_minuscule.startswith("utm_") or nom_minuscule in PARAMETRES_SUIVI
+
+
+def _normaliser_chemin(chemin: str) -> str:
+    """Applique RFC 3986 sans décoder les caractères réservés du chemin."""
+    chemin_encode = quote(chemin, safe="/%:@!$&'()*+,;=-._~")
+
+    def remplacer(correspondance: re.Match[str]) -> str:
+        octet = int(correspondance.group(1), 16)
+        caractere = chr(octet)
+        return caractere if caractere in _NON_RESERVES else f"%{octet:02X}"
+
+    return _OCTET_ENCODE.sub(remplacer, chemin_encode)
 
 
 def normaliser_url(url: str) -> str:
@@ -27,6 +44,12 @@ def normaliser_url(url: str) -> str:
     if hote is None:
         raise ValueError(f"URL sans hôte : {url}")
 
+    hote = hote.rstrip(".")
+    if ":" not in hote:
+        try:
+            hote = hote.encode("idna").decode("ascii")
+        except UnicodeError as erreur:
+            raise ValueError(f"hôte international invalide : {hote}") from erreur
     hote = hote.lower()
     if hote.startswith("www."):
         hote = hote[4:]
@@ -36,7 +59,7 @@ def normaliser_url(url: str) -> str:
     port = morceaux.port
     autorite = hote if port in (None, 80, 443) else f"{hote}:{port}"
 
-    chemin = morceaux.path.rstrip("/")
+    chemin = _normaliser_chemin(morceaux.path).rstrip("/")
     parametres = [
         (nom, valeur)
         for nom, valeur in parse_qsl(morceaux.query, keep_blank_values=True)
