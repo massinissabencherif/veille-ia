@@ -116,7 +116,8 @@
     cursor_response_path: metadata.nextCursor
     items_path: servers
     filtre_nouveautes: updated_since=<ISO-8601-UTC-veille>
-    max_pages: 5
+    max_pages: 150
+    pause_s: 1.0
     fenetre_heures: 48
   notes: Volume massif (~30 000 serveurs, +6 000/mois). Paginer avec limit=100 et cursor=metadata.nextCursor jusqu'à
     absence de nextCursor ou atteinte de max_pages. Passer updated_since (ISO 8601 UTC, ex. veille T00:00:00Z) pour
@@ -135,13 +136,14 @@
   officiel: true
   certitude: basse
   parametres:
+    installs_min: 100000
     motif_url_items: /<owner>/<repo>/<skill>
     indices_html: 'Application Next.js (Vercel) : liens d''items dans le DOM SSR ou données embarquées dans les
       scripts RSC (self.__next_f.push)'
     alternative_api_interne: https://skills.sh/api/search?q=
   notes: 'L''API officielle (https://skills.sh/api/v1/skills) exige un jeton OIDC Vercel (Authorization: Bearer),
-    inutilisable sans compte Vercel. À tester en réel : HTML SSR de https://skills.sh (ou /trending) et accessibilité
-    anonyme de /api/search?q=.'
+    inutilisable sans compte Vercel. Le HTML SSR est filtré à 100 000 installations puis dédoublonné par compétence
+    pour limiter les fermes de clones.'
   sources_verif:
   - https://skills.sh
   - https://github.com/vercel-labs/skills
@@ -243,9 +245,10 @@
   url: https://news.smol.ai/rss.xml
   officiel: true
   certitude: haute
+  actif: false
   parametres: {}
-  notes: 'Flux RSS officiel. 1 digest par jour ouvré mais chaque entrée contient un très long résumé HTML/Markdown
-    (plusieurs dizaines de Ko) : tronquer ou extraire les titres de sections avant envoi au LLM de l''étape 3.'
+  notes: 'Désactivée le 2026-12-09 : dernier article publié le 2026-09-09 ; les numéros AINews paraissent désormais
+    dans le flux Latent Space.'
   sources_verif:
   - https://news.smol.ai/rss.xml
 - id: latent-space

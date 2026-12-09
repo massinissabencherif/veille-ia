@@ -38,10 +38,30 @@ def _depuis_donnees_embarquees(source: Source, html: str) -> list[Article]:
             extra={
                 "auteur": depot.split("/", 1)[0],
                 "depot": depot,
+                "skill_id": identifiant,
                 "installations": int(correspondance.group("installations")),
             },
         ))
     return articles
+
+
+def _filtrer_clones(articles: list[Article], installs_min: int) -> list[Article]:
+    """Garde, pour chaque compétence, le clone connu le plus installé."""
+    par_nom: dict[str, Article] = {}
+    for article in articles:
+        installations = article.extra.get("installations")
+        if isinstance(installations, int) and installations < installs_min:
+            continue
+        identifiant = article.extra.get("skill_id")
+        nom = identifiant if isinstance(identifiant, str) and identifiant else article.titre
+        cle = nom.casefold()
+        precedent = par_nom.get(cle)
+        installations_precedentes = precedent.extra.get("installations", -1) if precedent else -1
+        if precedent is None or (
+            isinstance(installations, int) and installations > installations_precedentes
+        ):
+            par_nom[cle] = article
+    return list(par_nom.values())
 
 
 def _depuis_dom(source: Source, html: str) -> list[Article]:
@@ -80,4 +100,5 @@ def collecter(source: Source, client: ClientVeille, maintenant: datetime) -> lis
     articles = _depuis_donnees_embarquees(source, reponse.text) or _depuis_dom(source, reponse.text)
     if not articles:
         raise ErreurCollecte("structure skills.sh inexploitable : aucune compétence fiable trouvée")
-    return articles
+    installs_min = max(0, int(source.parametres.get("installs_min", 0)))
+    return _filtrer_clones(articles, installs_min)
